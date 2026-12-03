@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summer Reading Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700;800&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+<style>
+@page{size:279.4mm 215.9mm;margin:0}
+:root{--page-w:279.4mm;--page-h:215.9mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#dcdad4;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.sheets{display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px}
+.sheet{position:relative;flex:none;width:var(--sw);height:var(--sh);background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 40px rgba(0,0,0,.16)}
+.bm{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h)}
+.marks{position:absolute;inset:0;pointer-events:none}
+.sheet-note{position:absolute;left:0;right:0;bottom:3.2mm;text-align:center;font-size:6.4pt;letter-spacing:.04em;color:#8b8d92}
+.face{--bleed:3mm;position:relative;width:100%;height:100%;display:flex;flex-direction:column;overflow-wrap:normal;
+  font-size:calc(var(--k) * var(--scale,1) * 8pt);--hole-room:0mm}
+.face.has-hole{--hole-room:calc(var(--k) * 7mm)}
+.face-bg{position:absolute;inset:calc(var(--bleed) * -1);z-index:0}
+.face-deco{position:absolute;inset:0;z-index:1;pointer-events:none}
+.face-main{position:relative;z-index:2;flex:1 1 auto;min-height:0;min-width:0;overflow:hidden;display:flex;flex-direction:column}
+.face-main::before,.face-main::after{content:"";flex:1 1 0;min-height:0}
+.face-main::after{flex-grow:1.4}
+.face-main>*{max-width:100%}
+.face-main .text,.face-main .quote{overflow-wrap:break-word}
+.face-main ul,.face-main ol{list-style:none}
+.face-main p+p,.face-main p+ul,.face-main ul+p{margin-top:.6em}
+.brand,.foot{position:relative;z-index:2;flex:none;line-height:1.45}
+.hole{position:absolute;z-index:3;left:50%;top:calc(var(--k) * 9mm);width:calc(var(--k) * 4mm);height:calc(var(--k) * 4mm);margin:calc(var(--k) * -2mm) 0 0 calc(var(--k) * -2mm);
+  border:.22mm solid var(--hole-ink,#8a8a8a);border-radius:50%}
+.hole::after{content:"";position:absolute;left:50%;top:50%;width:.5mm;height:.5mm;margin:-.25mm 0 0 -.25mm;border-radius:50%;background:var(--hole-ink,#8a8a8a)}
+.preview{display:flex;flex-direction:column;align-items:center;gap:14px}
+.preview .pair{display:flex;gap:14px}
+.preview .bm{position:relative;left:auto;top:auto;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.1),0 12px 28px rgba(0,0,0,.18)}
+.preview .face{--bleed:0mm}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+.previews{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;padding:40px 16px}
+@media print{
+  html,body{width:var(--page-w);height:var(--page-h);background:#fff}
+  .sheets{display:block;padding:0}
+  .sheet{box-shadow:none;break-inside:avoid}
+  .sheet+.sheet{break-before:page}
+}
+
+.theme-washi{--hole-ink:#f3f0e9;color:#1f2328;font-family:"Shippori Mincho","Hiragino Mincho ProN","Noto Serif JP","Noto Naskh Arabic","Noto Serif Hebrew",serif;
+  padding:calc(var(--k)*34mm) calc(var(--k)*7mm) calc(var(--k)*8mm)}
+.theme-washi.back{padding-top:calc(var(--k)*22mm)}
+.theme-washi .face-bg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .35' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .3 -.09'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .36 0 0 0 0 .3 0 0 0 .35 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),#f3f0e9}
+.theme-washi .strip{position:absolute;left:calc(var(--bleed)*-1);top:calc(var(--bleed)*-1);width:calc(100% + var(--bleed)*2);height:calc(var(--k)*22mm + var(--bleed))}
+.theme-washi .strip-back{height:calc(var(--k)*14mm + var(--bleed))}
+.theme-washi .rule{position:absolute;left:calc(var(--k)*7mm);top:calc(var(--k)*34mm);bottom:calc(var(--k)*8mm);width:.2mm;background:#c8392b;opacity:.85}
+.theme-washi .seal{position:absolute;right:calc(var(--k)*7mm);bottom:calc(var(--k)*8mm);width:calc(var(--k)*8.6mm);height:calc(var(--k)*8.6mm);display:grid;place-items:center;
+  background:#c8392b;color:#f7efe6;font-weight:800;font-size:calc(var(--k)*5.4mm);line-height:1;border-radius:.5mm;filter:url(#washi-rough);transform:rotate(-3deg)}
+.theme-washi.back .seal{display:none}
+.theme-washi .face-main::before,.theme-washi .face-main::after{display:none}
+.theme-washi.front .face-main{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto auto;column-gap:calc(var(--k)*3mm);padding-inline-start:calc(var(--k)*4mm);padding-inline-end:calc(var(--k)*1.5mm)}
+.theme-washi .kicker{grid-column:1;grid-row:1;align-self:start;font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-weight:500;font-size:.66em;letter-spacing:.2em;color:#2b4162;text-transform:uppercase;padding-top:.5em}
+.theme-washi .title{grid-column:2;grid-row:1;writing-mode:vertical-rl;font-weight:800;font-size:2.9em;line-height:1.12;letter-spacing:.06em;max-height:100%;justify-self:end;align-self:start;margin-top:.1em}
+.theme-washi .quote{grid-column:1/3;grid-row:2;font-size:.84em;line-height:1.8;font-weight:500;padding-top:1.2em}
+.theme-washi.no-title .quote{font-size:1.18em;grid-row:1;align-self:center}
+.theme-washi .author{grid-column:1/3;grid-row:3;font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-weight:500;font-size:.68em;letter-spacing:.16em;color:#2b4162;margin-top:.9em;padding-bottom:calc(var(--k)*3mm)}
+.theme-washi .brand{margin:0;padding-inline-start:calc(var(--k)*4mm);padding-inline-end:calc(var(--k)*13mm);font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-weight:500;font-size:.62em;letter-spacing:.2em;text-transform:uppercase;color:#1f2328;margin-top:.4em}
+.theme-washi .heading{font-weight:800;font-size:1.35em;line-height:1.25;letter-spacing:.05em;margin-bottom:.8em;text-wrap:balance}
+.theme-washi .mark-only{font-size:1.7em}
+.theme-washi.back .face-main{padding-inline-start:calc(var(--k)*4mm)}
+.theme-washi .text{font-size:.98em;line-height:1.8;font-weight:500}
+.theme-washi .text li{position:relative;padding-inline-start:1.1em}
+.theme-washi .text li::before{content:"";position:absolute;inset-inline-start:.1em;top:.8em;width:.38em;height:.38em;background:#c8392b}
+.theme-washi .log{margin-top:1em}
+.theme-washi .log-label{font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-weight:500;font-size:.66em;letter-spacing:.2em;color:#2b4162;text-transform:uppercase}
+.theme-washi .log-lines li{height:2.5em;border-bottom:.15mm solid rgba(31,35,40,.45)}
+.theme-washi .details{margin-top:1.2em;font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-size:.8em;line-height:1.6;font-weight:500}
+.theme-washi .details li+li{margin-top:.6em}
+.theme-washi .foot{padding-inline-start:calc(var(--k)*4mm);padding-inline-end:calc(var(--k)*2mm);font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-weight:500;font-size:.66em;letter-spacing:.1em;color:#2b4162}
+.theme-washi.back .rule{top:calc(var(--k)*22mm)}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="washi-rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></svg>
+<main class="sheets">
+<section class="sheet" id="sheet-front" aria-label="Fronts" style="--sw:279.4mm;--sh:215.9mm;--w:50.8mm;--h:152.4mm;--k:1.0160">
+<div class="bm" style="--x:17.1mm;--y:31.75mm"><div class="face front theme-washi has-hole has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><svg class="strip" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 0H100V31L100 31.46L98.4 32.25L96.8 30.41L95.2 31.1L93.6 29.97L92 31.69L90.4 31.68L88.8 30.78L87.2 30.35L85.6 30.11L84 33.18L82.4 30.73L80.8 29.5L79.2 31.22L77.6 31.71L76 31.86L74.4 29.45L72.8 31.1L71.2 31.4L69.6 31.15L68 31.75L66.4 29.37L64.8 31.16L63.2 31.92L61.6 31.54L60 30.01L58.4 29.71L56.8 33.13L55.2 30.96L53.6 30.13L52 30.69L50.4 31.15L48.8 32.17L47.2 30.22L45.6 30.92L44 30.34L42.4 31.63L40.8 32.39L39.2 29.22L37.6 30.67L36 31.71L34.4 32.12L32.8 30.15L31.2 29.58L29.6 32.54L28 30.98L26.4 31.12L24.8 30.41L23.2 30.4L21.6 32.14L20 31.09L18.4 31.02L16.8 29.43L15.2 31.75L13.6 32.73L12 29.53L10.4 30.47L8.8 31.11L7.2 32.32L5.6 30.64L4 29.86L2.4 31.64L0.8 30.71Z" fill="#e6e1d5"/><path d="M0 0H100V28L100 26.73L98.4 28.07L96.8 28.98L95.2 27.66L93.6 28.44L92 26.67L90.4 28.32L88.8 29.31L87.2 27.55L85.6 27.2L84 27.34L82.4 29.99L80.8 27.74L79.2 26.58L77.6 28.49L76 28.17L74.4 28.86L72.8 27.14L71.2 27.63L69.6 28.19L68 28.36L66.4 29.01L64.8 26.11L63.2 27.99L61.6 29.34L60 28.13L58.4 27.19L56.8 26.95L55.2 29.72L53.6 27.95L52 27.39L50.4 27.93L48.8 27.49L47.2 29.31L45.6 27.79L44 27.44L42.4 27.33L40.8 28.73L39.2 29.49L37.6 26.07L36 27.75L34.4 28.88L32.8 28.57L31.2 27.62L29.6 26.79L28 29.02L26.4 27.98L24.8 28.44L23.2 27.6L21.6 26.77L20 29.39L18.4 28.4L16.8 27.61L15.2 26.67L13.6 28.69L12 29.63L10.4 26.51L8.8 27.77L7.2 28.05L5.6 28.71L4 28.29L2.4 26.98L0.8 28.15Z" fill="#2b4162"/><path d="M0 0H100V25.5L100 25.19L98.4 25.3L96.8 24.95L95.2 26.41L93.6 25.52L92 25.43L90.4 24.65L88.8 25.6L87.2 27.07L85.6 24.47L84 24.87L82.4 25.74L80.8 26.36L79.2 25.51L77.6 24.31L76 26.12L74.4 25.47L72.8 25.99L71.2 25.42L69.6 24.41L68 26.13L66.4 25.98L64.8 25.81L63.2 24.18L61.6 25.46L60 27.06L58.4 24.83L56.8 25.1L55.2 25.17L53.6 26.18L52 25.89L50.4 24.81L48.8 25.57L47.2 24.94L45.6 26.63L44 25.68L42.4 24.18L40.8 25.71L39.2 26.11L37.6 26.22L36 24.14L34.4 25.29L32.8 26.61L31.2 25.22L29.6 25.64L28 24.69L26.4 25.74L24.8 26.12L23.2 25.5L21.6 25.22L20 24.4L18.4 26.91L16.8 25.92L15.2 24.35L13.6 25.33L12 25.87L10.4 26.5L8.8 24.5L7.2 25.25L5.6 25.84L4 25.5L2.4 26.31L0.8 24.46Z" fill="#3b5378" opacity=".55"/></svg><i class="rule"></i><span class="seal">H</span></div>
+<div class="face-main">
+<p class="kicker" dir="auto">Harbourside Library</p>
+<h2 class="title" dir="auto">Summer Reading Challenge</h2>
+<blockquote class="quote" dir="auto">Read what you love. Write it down. Come back and tell us.</blockquote>
+</div>
+<p class="brand" dir="auto">Harbourside Library · Example Town</p>
+<span class="hole"></span>
+</div></div>
+<div class="bm" style="--x:81.9mm;--y:31.75mm"><div class="face front theme-washi has-hole has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><svg class="strip" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 0H100V31L100 31.46L98.4 32.25L96.8 30.41L95.2 31.1L93.6 29.97L92 31.69L90.4 31.68L88.8 30.78L87.2 30.35L85.6 30.11L84 33.18L82.4 30.73L80.8 29.5L79.2 31.22L77.6 31.71L76 31.86L74.4 29.45L72.8 31.1L71.2 31.4L69.6 31.15L68 31.75L66.4 29.37L64.8 31.16L63.2 31.92L61.6 31.54L60 30.01L58.4 29.71L56.8 33.13L55.2 30.96L53.6 30.13L52 30.69L50.4 31.15L48.8 32.17L47.2 30.22L45.6 30.92L44 30.34L42.4 31.63L40.8 32.39L39.2 29.22L37.6 30.67L36 31.71L34.4 32.12L32.8 30.15L31.2 29.58L29.6 32.54L28 30.98L26.4 31.12L24.8 30.41L23.2 30.4L21.6 32.14L20 31.09L18.4 31.02L16.8 29.43L15.2 31.75L13.6 32.73L12 29.53L10.4 30.47L8.8 31.11L7.2 32.32L5.6 30.64L4 29.86L2.4 31.64L0.8 30.71Z" fill="#e6e1d5"/><path d="M0 0H100V28L100 26.73L98.4 28.07L96.8 28.98L95.2 27.66L93.6 28.44L92 26.67L90.4 28.32L88.8 29.31L87.2 27.55L85.6 27.2L84 27.34L82.4 29.99L80.8 27.74L79.2 26.58L77.6 28.49L76 28.17L74.4 28.86L72.8 27.14L71.2 27.63L69.6 28.19L68 28.36L66.4 29.01L64.8 26.11L63.2 27.99L61.6 29.34L60 28.13L58.4 27.19L56.8 26.95L55.2 29.72L53.6 27.95L52 27.39L50.4 27.93L48.8 27.49L47.2 29.31L45.6 27.79L44 27.44L42.4 27.33L40.8 28.73L39.2 29.49L37.6 26.07L36 27.75L34.4 28.88L32.8 28.57L31.2 27.62L29.6 26.79L28 29.02L26.4 27.98L24.8 28.44L23.2 27.6L21.6 26.77L20 29.39L18.4 28.4L16.8 27.61L15.2 26.67L13.6 28.69L12 29.63L10.4 26.51L8.8 27.77L7.2 28.05L5.6 28.71L4 28.29L2.4 26.98L0.8 28.15Z" fill="#2b4162"/><path d="M0 0H100V25.5L100 25.19L98.4 25.3L96.8 24.95L95.2 26.41L93.6 25.52L92 25.43L90.4 24.65L88.8 25.6L87.2 27.07L85.6 24.47L84 24.87L82.4 25.74L80.8 26.36L79.2 25.51L77.6 24.31L76 26.12L74.4 25.47L72.8 25.99L71.2 25.42L69.6 24.41L68 26.13L66.4 25.98L64.8 25.81L63.2 24.18L61.6 25.46L60 27.06L58.4 24.83L56.8 25.1L55.2 25.17L53.6 26.18L52 25.89L50.4 24.81L48.8 25.57L47.2 24.94L45.6 26.63L44 25.68L42.4 24.18L40.8 25.71L39.2 26.11L37.6 26.22L36 24.14L34.4 25.29L32.8 26.61L31.2 25.22L29.6 25.64L28 24.69L26.4 25.74L24.8 26.12L23.2 25.5L21.6 25.22L20 24.4L18.4 26.91L16.8 25.92L15.2 24.35L13.6 25.33L12 25.87L10.4 26.5L8.8 24.5L7.2 25.25L5.6 25.84L4 25.5L2.4 26.31L0.8 24.46Z" fill="#3b5378" opacity=".55"/></svg><i class="rule"></i><span class="seal">H</span></div>
+<div class="face-main">
+<p class="kicker" dir="auto">Harbourside Library</p>
+<h2 class="title" dir="auto">Summer Reading Challenge</h2>
+<blockquote class="quote" dir="auto">Read what you love. Write it down. Come back and tell us.</blockquote>
+</div>
+<p class="brand" dir="auto">Harbourside Library · Example Town</p>
+<span class="hole"></span>
+</div></div>
+<div class="bm" style="--x:146.7mm;--y:31.75mm"><div class="face front theme-washi has-hole has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><svg class="strip" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 0H100V31L100 31.46L98.4 32.25L96.8 30.41L95.2 31.1L93.6 29.97L92 31.69L90.4 31.68L88.8 30.78L87.2 30.35L85.6 30.11L84 33.18L82.4 30.73L80.8 29.5L79.2 31.22L77.6 31.71L76 31.86L74.4 29.45L72.8 31.1L71.2 31.4L69.6 31.15L68 31.75L66.4 29.37L64.8 31.16L63.2 31.92L61.6 31.54L60 30.01L58.4 29.71L56.8 33.13L55.2 30.96L53.6 30.13L52 30.69L50.4 31.15L48.8 32.17L47.2 30.22L45.6 30.92L44 30.34L42.4 31.63L40.8 32.39L39.2 29.22L37.6 30.67L36 31.71L34.4 32.12L32.8 30.15L31.2 29.58L29.6 32.54L28 30.98L26.4 31.12L24.8 30.41L23.2 30.4L21.6 32.14L20 31.09L18.4 31.02L16.8 29.43L15.2 31.75L13.6 32.73L12 29.53L10.4 30.47L8.8 31.11L7.2 32.32L5.6 30.64L4 29.86L2.4 31.64L0.8 30.71Z" fill="#e6e1d5"/><path d="M0 0H100V28L100 26.73L98.4 28.07L96.8 28.98L95.2 27.66L93.6 28.44L92 26.67L90.4 28.32L88.8 29.31L87.2 27.55L85.6 27.2L84 27.34L82.4 29.99L80.8 27.74L79.2 26.58L77.6 28.49L76 28.17L74.4 28.86L72.8 27.14L71.2 27.63L69.6 28.19L68 28.36L66.4 29.01L64.8 26.11L63.2 27.99L61.6 29.34L60 28.13L58.4 27.19L56.8 26.95L55.2 29.72L53.6 27.95L52 27.39L50.4 27.93L48.8 27.49L47.2 29.31L45.6 27.79L44 27.44L42.4 27.33L40.8 28.73L39.2 29.49L37.6 26.07L36 27.75L34.4 28.88L32.8 28.57L31.2 27.62L29.6 26.79L28 29.02L26.4 27.98L24.8 28.44L23.2 27.6L21.6 26.77L20 29.39L18.4 28.4L16.8 27.61L15.2 26.67L13.6 28.69L12 29.63L10.4 26.51L8.8 27.77L7.2 28.05L5.6 28.71L4 28.29L2.4 26.98L0.8 28.15Z" fill="#2b4162"/><path d="M0 0H100V25.5L100 25.19L98.4 25.3L96.8 24.95L95.2 26.41L93.6 25.52L92 25.43L90.4 24.65L88.8 25.6L87.2 27.07L85.6 24.47L84 24.87L82.4 25.74L80.8 26.36L79.2 25.51L77.6 24.31L76 26.12L74.4 25.47L72.8 25.99L71.2 25.42L69.6 24.41L68 26.13L66.4 25.98L64.8 25.81L63.2 24.18L61.6 25.46L60 27.06L58.4 24.83L56.8 25.1L55.2 25.17L53.6 26.18L52 25.89L50.4 24.81L48.8 25.57L47.2 24.94L45.6 26.63L44 25.68L42.4 24.18L40.8 25.71L39.2 26.11L37.6 26.22L36 24.14L34.4 25.29L32.8 26.61L31.2 25.22L29.6 25.64L28 24.69L26.4 25.74L24.8 26.12L23.2 25.5L21.6 25.22L20 24.4L18.4 26.91L16.8 25.92L15.2 24.35L13.6 25.33L12 25.87L10.4 26.5L8.8 24.5L7.2 25.25L5.6 25.84L4 25.5L2.4 26.31L0.8 24.46Z" fill="#3b5378" opacity=".55"/></svg><i class="rule"></i><span class="seal">H</span></div>
+<div class="face-main">
+<p class="kicker" dir="auto">Harbourside Library</p>
+<h2 class="title" dir="auto">Summer Reading Challenge</h2>
+<blockquote class="quote" dir="auto">Read what you love. Write it down. Come back and tell us.</blockquote>
+</div>
+<p class="brand" dir="auto">Harbourside Library · Example Town</p>
+<span class="hole"></span>
+</div></div>
+<div class="bm" style="--x:211.5mm;--y:31.75mm"><div class="face front theme-washi has-hole has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><svg class="strip" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 0H100V31L100 31.46L98.4 32.25L96.8 30.41L95.2 31.1L93.6 29.97L92 31.69L90.4 31.68L88.8 30.78L87.2 30.35L85.6 30.11L84 33.18L82.4 30.73L80.8 29.5L79.2 31.22L77.6 31.71L76 31.86L74.4 29.45L72.8 31.1L71.2 31.4L69.6 31.15L68 31.75L66.4 29.37L64.8 31.16L63.2 31.92L61.6 31.54L60 30.01L58.4 29.71L56.8 33.13L55.2 30.96L53.6 30.13L52 30.69L50.4 31.15L48.8 32.17L47.2 30.22L45.6 30.92L44 30.34L42.4 31.63L40.8 32.39L39.2 29.22L37.6 30.67L36 31.71L34.4 32.12L32.8 30.15L31.2 29.58L29.6 32.54L28 30.98L26.4 31.12L24.8 30.41L23.2 30.4L21.6 32.14L20 31.09L18.4 31.02L16.8 29.43L15.2 31.75L13.6 32.73L12 29.53L10.4 30.47L8.8 31.11L7.2 32.32L5.6 30.64L4 29.86L2.4 31.64L0.8 30.71Z" fill="#e6e1d5"/><path d="M0 0H100V28L100 26.73L98.4 28.07L96.8 28.98L95.2 27.66L93.6 28.44L92 26.67L90.4 28.32L88.8 29.31L87.2 27.55L85.6 27.2L84 27.34L82.4 29.99L80.8 27.74L79.2 26.58L77.6 28.49L76 28.17L74.4 28.86L72.8 27.14L71.2 27.63L69.6 28.19L68 28.36L66.4 29.01L64.8 26.11L63.2 27.99L61.6 29.34L60 28.13L58.4 27.19L56.8 26.95L55.2 29.72L53.6 27.95L52 27.39L50.4 27.93L48.8 27.49L47.2 29.31L45.6 27.79L44 27.44L42.4 27.33L40.8 28.73L39.2 29.49L37.6 26.07L36 27.75L34.4 28.88L32.8 28.57L31.2 27.62L29.6 26.79L28 29.02L26.4 27.98L24.8 28.44L23.2 27.6L21.6 26.77L20 29.39L18.4 28.4L16.8 27.61L15.2 26.67L13.6 28.69L12 29.63L10.4 26.51L8.8 27.77L7.2 28.05L5.6 28.71L4 28.29L2.4 26.98L0.8 28.15Z" fill="#2b4162"/><path d="M0 0H100V25.5L100 25.19L98.4 25.3L96.8 24.95L95.2 26.41L93.6 25.52L92 25.43L90.4 24.65L88.8 25.6L87.2 27.07L85.6 24.47L84 24.87L82.4 25.74L80.8 26.36L79.2 25.51L77.6 24.31L76 26.12L74.4 25.47L72.8 25.99L71.2 25.42L69.6 24.41L68 26.13L66.4 25.98L64.8 25.81L63.2 24.18L61.6 25.46L60 27.06L58.4 24.83L56.8 25.1L55.2 25.17L53.6 26.18L52 25.89L50.4 24.81L48.8 25.57L47.2 24.94L45.6 26.63L44 25.68L42.4 24.18L40.8 25.71L39.2 26.11L37.6 26.22L36 24.14L34.4 25.29L32.8 26.61L31.2 25.22L29.6 25.64L28 24.69L26.4 25.74L24.8 26.12L23.2 25.5L21.6 25.22L20 24.4L18.4 26.91L16.8 25.92L15.2 24.35L13.6 25.33L12 25.87L10.4 26.5L8.8 24.5L7.2 25.25L5.6 25.84L4 25.5L2.4 26.31L0.8 24.46Z" fill="#3b5378" opacity=".55"/></svg><i class="rule"></i><span class="seal">H</span></div>
+<div class="face-main">
+<p class="kicker" dir="auto">Harbourside Library</p>
+<h2 class="title" dir="auto">Summer Reading Challenge</h2>
+<blockquote class="quote" dir="auto">Read what you love. Write it down. Come back and tell us.</blockquote>
+</div>
+<p class="brand" dir="auto">Harbourside Library · Example Town</p>
+<span class="hole"></span>
+</div></div>
+<svg class="marks" viewBox="0 0 279.4 215.9" width="279.4mm" height="215.9mm" aria-hidden="true"><path d="M13.6 31.75h-3M17.1 28.25v-3M13.6 184.15h-3M17.1 187.65v3M71.4 31.75h3M67.9 28.25v-3M71.4 184.15h3M67.9 187.65v3M78.4 31.75h-3M81.9 28.25v-3M78.4 184.15h-3M81.9 187.65v3M136.2 31.75h3M132.7 28.25v-3M136.2 184.15h3M132.7 187.65v3M143.2 31.75h-3M146.7 28.25v-3M143.2 184.15h-3M146.7 187.65v3M201 31.75h3M197.5 28.25v-3M201 184.15h3M197.5 187.65v3M208 31.75h-3M211.5 28.25v-3M208 184.15h-3M211.5 187.65v3M265.8 31.75h3M262.3 28.25v-3M265.8 184.15h3M262.3 187.65v3" fill="none" stroke="#000" stroke-width=".18"/></svg>
+<p class="sheet-note" dir="ltr">Front · print double-sided, flip on the short edge · cut on the marks</p>
+</section>
+<section class="sheet" id="sheet-back" aria-label="Backs" style="--sw:279.4mm;--sh:215.9mm;--w:50.8mm;--h:152.4mm;--k:1.0160">
+<div class="bm" style="--x:17.1mm;--y:31.75mm"><div class="face back theme-washi has-hole has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><svg class="strip strip-back" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 0H100V17L100 17.81L98.4 16.05L96.8 17.02L95.2 16.7L93.6 17.64L92 17.82L90.4 15.35L88.8 17.08L87.2 17.78L85.6 17.69L84 15.98L82.4 16.08L80.8 18.58L79.2 16.8L77.6 16.85L76 16.5L74.4 16.82L72.8 18.02L71.2 16.78L69.6 16.86L68 15.9L66.4 17.95L64.8 18.17L63.2 15.46L61.6 16.77L60 17.4L58.4 18.04L56.8 16.33L55.2 16.1L53.6 17.83L52 16.83L50.4 17.76L48.8 16.29L47.2 16.23L45.6 17.91L44 17.45L42.4 16.98L40.8 15.36L39.2 17.9L37.6 18.21L36 15.96L34.4 16.73L32.8 16.75L31.2 18.05L29.6 16.88L28 16.44L26.4 16.96L24.8 16.64L23.2 18.54L21.6 16.36L20 15.87L18.4 17.52L16.8 17.81L15.2 17.31L13.6 15.25L12 17.61L10.4 17.84L8.8 16.67L7.2 17.02L5.6 16.07L4 17.73L2.4 17.39L0.8 17.03Z" fill="#e6e1d5"/><path d="M0 0H100V14.5L100 14.31L98.4 15.5L96.8 14.01L95.2 13.94L93.6 14.43L92 15.17L90.4 15.34L88.8 12.69L87.2 14.67L85.6 15.55L84 14.54L82.4 13.97L80.8 13.7L79.2 15.64L77.6 14.43L76 14.46L74.4 14.2L72.8 13.77L71.2 15.87L69.6 14.48L68 13.84L66.4 13.82L64.8 15.34L63.2 15.6L61.6 12.88L60 14.51L58.4 14.96L56.8 14.92L55.2 14.48L53.6 13.55L52 14.95L50.4 14.52L48.8 15.32L47.2 13.9L45.6 13.3L44 15.86L42.4 14.85L40.8 14.1L39.2 13.42L37.6 15.14L36 15.6L34.4 13.46L32.8 14.56L31.2 14.13L29.6 15.05L28 15.08L26.4 13.69L24.8 14.25L23.2 14.37L21.6 15.98L20 13.89L18.4 13.13L16.8 15.5L15.2 14.94L13.6 14.62L12 13.38L10.4 14.72L8.8 15.26L7.2 14.21L5.6 14.83L4 13.34L2.4 14.94L0.8 15.52Z" fill="#2b4162"/></svg><i class="rule"></i></div>
+<div class="face-main">
+<h3 class="heading" dir="auto">My summer reads</h3>
+<div class="log"><p class="log-label" dir="auto">Title and the day I finished</p><ol class="log-lines"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol></div>
+<ul class="details"><li dir="auto">Show this card at the desk for a stamp</li><li dir="auto">Open Monday to Saturday, 9:00 to 17:30</li><li dir="auto">harbourside-library.example.com</li></ul>
+</div>
+<p class="foot" dir="auto">Ask us for a book you will love</p>
+<span class="hole"></span>
+</div></div>
+<div class="bm" style="--x:81.9mm;--y:31.75mm"><div class="face back theme-washi has-hole has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><svg class="strip strip-back" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 0H100V17L100 17.81L98.4 16.05L96.8 17.02L95.2 16.7L93.6 17.64L92 17.82L90.4 15.35L88.8 17.08L87.2 17.78L85.6 17.69L84 15.98L82.4 16.08L80.8 18.58L79.2 16.8L77.6 16.85L76 16.5L74.4 16.82L72.8 18.02L71.2 16.78L69.6 16.86L68 15.9L66.4 17.95L64.8 18.17L63.2 15.46L61.6 16.77L60 17.4L58.4 18.04L56.8 16.33L55.2 16.1L53.6 17.83L52 16.83L50.4 17.76L48.8 16.29L47.2 16.23L45.6 17.91L44 17.45L42.4 16.98L40.8 15.36L39.2 17.9L37.6 18.21L36 15.96L34.4 16.73L32.8 16.75L31.2 18.05L29.6 16.88L28 16.44L26.4 16.96L24.8 16.64L23.2 18.54L21.6 16.36L20 15.87L18.4 17.52L16.8 17.81L15.2 17.31L13.6 15.25L12 17.61L10.4 17.84L8.8 16.67L7.2 17.02L5.6 16.07L4 17.73L2.4 17.39L0.8 17.03Z" fill="#e6e1d5"/><path d="M0 0H100V14.5L100 14.31L98.4 15.5L96.8 14.01L95.2 13.94L93.6 14.43L92 15.17L90.4 15.34L88.8 12.69L87.2 14.67L85.6 15.55L84 14.54L82.4 13.97L80.8 13.7L79.2 15.64L77.6 14.43L76 14.46L74.4 14.2L72.8 13.77L71.2 15.87L69.6 14.48L68 13.84L66.4 13.82L64.8 15.34L63.2 15.6L61.6 12.88L60 14.51L58.4 14.96L56.8 14.92L55.2 14.48L53.6 13.55L52 14.95L50.4 14.52L48.8 15.32L47.2 13.9L45.6 13.3L44 15.86L42.4 14.85L40.8 14.1L39.2 13.42L37.6 15.14L36 15.6L34.4 13.46L32.8 14.56L31.2 14.13L29.6 15.05L28 15.08L26.4 13.69L24.8 14.25L23.2 14.37L21.6 15.98L20 13.89L18.4 13.13L16.8 15.5L15.2 14.94L13.6 14.62L12 13.38L10.4 14.72L8.8 15.26L7.2 14.21L5.6 14.83L4 13.34L2.4 14.94L0.8 15.52Z" fill="#2b4162"/></svg><i class="rule"></i></div>
+<div class="face-main">
+<h3 class="heading" dir="auto">My summer reads</h3>
+<div class="log"><p class="log-label" dir="auto">Title and the day I finished</p><ol class="log-lines"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol></div>
+<ul class="details"><li dir="auto">Show this card at the desk for a stamp</li><li dir="auto">Open Monday to Saturday, 9:00 to 17:30</li><li dir="auto">harbourside-library.example.com</li></ul>
+</div>
+<p class="foot" dir="auto">Ask us for a book you will love</p>
+<span class="hole"></span>
+</div></div>
+<div class="bm" style="--x:146.7mm;--y:31.75mm"><div class="face back theme-washi has-hole has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><svg class="strip strip-back" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 0H100V17L100 17.81L98.4 16.05L96.8 17.02L95.2 16.7L93.6 17.64L92 17.82L90.4 15.35L88.8 17.08L87.2 17.78L85.6 17.69L84 15.98L82.4 16.08L80.8 18.58L79.2 16.8L77.6 16.85L76 16.5L74.4 16.82L72.8 18.02L71.2 16.78L69.6 16.86L68 15.9L66.4 17.95L64.8 18.17L63.2 15.46L61.6 16.77L60 17.4L58.4 18.04L56.8 16.33L55.2 16.1L53.6 17.83L52 16.83L50.4 17.76L48.8 16.29L47.2 16.23L45.6 17.91L44 17.45L42.4 16.98L40.8 15.36L39.2 17.9L37.6 18.21L36 15.96L34.4 16.73L32.8 16.75L31.2 18.05L29.6 16.88L28 16.44L26.4 16.96L24.8 16.64L23.2 18.54L21.6 16.36L20 15.87L18.4 17.52L16.8 17.81L15.2 17.31L13.6 15.25L12 17.61L10.4 17.84L8.8 16.67L7.2 17.02L5.6 16.07L4 17.73L2.4 17.39L0.8 17.03Z" fill="#e6e1d5"/><path d="M0 0H100V14.5L100 14.31L98.4 15.5L96.8 14.01L95.2 13.94L93.6 14.43L92 15.17L90.4 15.34L88.8 12.69L87.2 14.67L85.6 15.55L84 14.54L82.4 13.97L80.8 13.7L79.2 15.64L77.6 14.43L76 14.46L74.4 14.2L72.8 13.77L71.2 15.87L69.6 14.48L68 13.84L66.4 13.82L64.8 15.34L63.2 15.6L61.6 12.88L60 14.51L58.4 14.96L56.8 14.92L55.2 14.48L53.6 13.55L52 14.95L50.4 14.52L48.8 15.32L47.2 13.9L45.6 13.3L44 15.86L42.4 14.85L40.8 14.1L39.2 13.42L37.6 15.14L36 15.6L34.4 13.46L32.8 14.56L31.2 14.13L29.6 15.05L28 15.08L26.4 13.69L24.8 14.25L23.2 14.37L21.6 15.98L20 13.89L18.4 13.13L16.8 15.5L15.2 14.94L13.6 14.62L12 13.38L10.4 14.72L8.8 15.26L7.2 14.21L5.6 14.83L4 13.34L2.4 14.94L0.8 15.52Z" fill="#2b4162"/></svg><i class="rule"></i></div>
+<div class="face-main">
+<h3 class="heading" dir="auto">My summer reads</h3>
+<div class="log"><p class="log-label" dir="auto">Title and the day I finished</p><ol class="log-lines"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol></div>
+<ul class="details"><li dir="auto">Show this card at the desk for a stamp</li><li dir="auto">Open Monday to Saturday, 9:00 to 17:30</li><li dir="auto">harbourside-library.example.com</li></ul>
+</div>
+<p class="foot" dir="auto">Ask us for a book you will love</p>
+<span class="hole"></span>
+</div></div>
+<div class="bm" style="--x:211.5mm;--y:31.75mm"><div class="face back theme-washi has-hole has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><svg class="strip strip-back" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 0H100V17L100 17.81L98.4 16.05L96.8 17.02L95.2 16.7L93.6 17.64L92 17.82L90.4 15.35L88.8 17.08L87.2 17.78L85.6 17.69L84 15.98L82.4 16.08L80.8 18.58L79.2 16.8L77.6 16.85L76 16.5L74.4 16.82L72.8 18.02L71.2 16.78L69.6 16.86L68 15.9L66.4 17.95L64.8 18.17L63.2 15.46L61.6 16.77L60 17.4L58.4 18.04L56.8 16.33L55.2 16.1L53.6 17.83L52 16.83L50.4 17.76L48.8 16.29L47.2 16.23L45.6 17.91L44 17.45L42.4 16.98L40.8 15.36L39.2 17.9L37.6 18.21L36 15.96L34.4 16.73L32.8 16.75L31.2 18.05L29.6 16.88L28 16.44L26.4 16.96L24.8 16.64L23.2 18.54L21.6 16.36L20 15.87L18.4 17.52L16.8 17.81L15.2 17.31L13.6 15.25L12 17.61L10.4 17.84L8.8 16.67L7.2 17.02L5.6 16.07L4 17.73L2.4 17.39L0.8 17.03Z" fill="#e6e1d5"/><path d="M0 0H100V14.5L100 14.31L98.4 15.5L96.8 14.01L95.2 13.94L93.6 14.43L92 15.17L90.4 15.34L88.8 12.69L87.2 14.67L85.6 15.55L84 14.54L82.4 13.97L80.8 13.7L79.2 15.64L77.6 14.43L76 14.46L74.4 14.2L72.8 13.77L71.2 15.87L69.6 14.48L68 13.84L66.4 13.82L64.8 15.34L63.2 15.6L61.6 12.88L60 14.51L58.4 14.96L56.8 14.92L55.2 14.48L53.6 13.55L52 14.95L50.4 14.52L48.8 15.32L47.2 13.9L45.6 13.3L44 15.86L42.4 14.85L40.8 14.1L39.2 13.42L37.6 15.14L36 15.6L34.4 13.46L32.8 14.56L31.2 14.13L29.6 15.05L28 15.08L26.4 13.69L24.8 14.25L23.2 14.37L21.6 15.98L20 13.89L18.4 13.13L16.8 15.5L15.2 14.94L13.6 14.62L12 13.38L10.4 14.72L8.8 15.26L7.2 14.21L5.6 14.83L4 13.34L2.4 14.94L0.8 15.52Z" fill="#2b4162"/></svg><i class="rule"></i></div>
+<div class="face-main">
+<h3 class="heading" dir="auto">My summer reads</h3>
+<div class="log"><p class="log-label" dir="auto">Title and the day I finished</p><ol class="log-lines"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol></div>
+<ul class="details"><li dir="auto">Show this card at the desk for a stamp</li><li dir="auto">Open Monday to Saturday, 9:00 to 17:30</li><li dir="auto">harbourside-library.example.com</li></ul>
+</div>
+<p class="foot" dir="auto">Ask us for a book you will love</p>
+<span class="hole"></span>
+</div></div>
+<svg class="marks" viewBox="0 0 279.4 215.9" width="279.4mm" height="215.9mm" aria-hidden="true"><path d="M13.6 31.75h-3M17.1 28.25v-3M13.6 184.15h-3M17.1 187.65v3M71.4 31.75h3M67.9 28.25v-3M71.4 184.15h3M67.9 187.65v3M78.4 31.75h-3M81.9 28.25v-3M78.4 184.15h-3M81.9 187.65v3M136.2 31.75h3M132.7 28.25v-3M136.2 184.15h3M132.7 187.65v3M143.2 31.75h-3M146.7 28.25v-3M143.2 184.15h-3M146.7 187.65v3M201 31.75h3M197.5 28.25v-3M201 184.15h3M197.5 187.65v3M208 31.75h-3M211.5 28.25v-3M208 184.15h-3M211.5 187.65v3M265.8 31.75h3M262.3 28.25v-3M265.8 184.15h3M262.3 187.65v3" fill="none" stroke="#000" stroke-width=".18"/></svg>
+<p class="sheet-note" dir="ltr">Back · print double-sided, flip on the short edge · cut on the marks</p>
+</section>
+</main>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.face').forEach(function(f){var m=f.querySelector('.face-main');var s=1;function over(){return m&&(m.scrollHeight>m.clientHeight+1||m.scrollWidth>m.clientWidth+1)}f.style.setProperty('--scale','1');while(over()&&s>0.56){s=Math.round((s-0.03)*100)/100;f.style.setProperty('--scale',String(s));}f.setAttribute('data-scale',String(s));if(over())bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

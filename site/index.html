@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookmark · Turn a short JSON file into printable bookmarks people keep.</title>
+<meta name="description" content="Turn a short JSON file into printable bookmarks people keep. Tall bookmarks, front and back, four to a sheet with crop marks. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/bookmark-md/">
+<meta name="theme-color" content="#0f1512">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bookmark">
+<meta property="og:description" content="Turn a short JSON file into printable bookmarks people keep.">
+<meta property="og:url" content="https://isatimur.github.io/bookmark-md/">
+<meta property="og:image" content="https://isatimur.github.io/bookmark-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Bookmark: five printed bookmarks standing in a book. Turn a short JSON file into printable bookmarks people keep.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Figtree:wght@400;500;600;700&amp;family=Young+Serif&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="bookmark-md home">bookmark-md</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/bookmark-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding-bottom:0">
+    <div class="wrap">
+      <p class="eyebrow">Bookmark · open-source agent skill</p>
+      <h1>Turn a short JSON file into printable <em>bookmarks</em> people keep.</h1>
+      <p class="lede">Tell your coding agent what the bookmark is for. It writes a small JSON file and prints a sheet of tall bookmarks: front and back, four to a page, with crop marks. You cut. People keep them.</p>
+      <div class="cta">
+        <a class="btn" href="#install">Install the skill</a>
+        <a class="btn btn-quiet" href="https://github.com/isatimur/bookmark-md">Read the source</a>
+      </div>
+      <p class="one-liner"><code>npx skills add isatimur/bookmark-md</code></p>
+    </div>
+    <div class="shelf">
+      <ul class="stand">
+        <li><a href="examples/author-book-launch-exlibris.html"><img src="shots/exlibris-front.jpg" width="480" height="1440" alt="Ex libris bookmark front: an engraved open book in an oval, the title The Salt Orchard in italic type"></a></li>
+        <li><a href="examples/library-reading-challenge-deco.html"><img src="shots/deco-front.jpg" width="480" height="1440" alt="Art deco bookmark front: gold sunburst fan on midnight navy, Summer Reading Challenge in gold capitals"></a></li>
+        <li><a href="examples/poetry-quote-set-washi.html"><img src="shots/washi-front.jpg" width="480" height="1440" alt="Washi bookmark front: a torn indigo strip, a vertical title, a short poem and a red seal"></a></li>
+        <li><a href="examples/kids-reading-log-kids.html"><img src="shots/kids-front.jpg" width="480" height="1440" alt="Children's bookmark front: a bright sun, a sticker panel, My reading log in fat round letters"></a></li>
+        <li><a href="examples/bookshop-promo-academia.html"><img src="shots/academia-front.jpg" width="480" height="1440" alt="Dark academia bookmark front: oxblood leather, a brass arched window with a moon, Get lost in a good one"></a></li>
+      </ul>
+      <div class="book" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">Three steps from idea to paper</h2>
+      <ol class="steps">
+        <li>
+          <h3>Tell your agent</h3>
+          <p>“Make bookmarks for our bookshop: a quote on the front, our hours on the back.” The agent asks only for what is missing and never invents your address.</p>
+<pre><code>{
+  "theme": "academia",
+  "bookmarks": [{
+    "title": "Get lost in a good one",
+    "brand": "The Lantern Page",
+    "back": { "heading": "Visit us",
+      "details": ["Tuesday to Sunday, 10:00 to 18:00"] }
+  }]
+}</code></pre>
+        </li>
+        <li>
+          <h3>Pick a look</h3>
+          <p>The agent shows your own text in several themes, front and back, side by side. You choose one.</p>
+          <div class="mini">
+            <img src="shots/deco-front.jpg" width="480" height="1440" loading="lazy" alt="Deco front, small">
+            <img src="shots/washi-front.jpg" width="480" height="1440" loading="lazy" alt="Washi front, small">
+            <img src="shots/kids-front.jpg" width="480" height="1440" loading="lazy" alt="Kids front, small">
+          </div>
+        </li>
+        <li>
+          <h3>Print and cut</h3>
+          <p>One HTML file, two pages: the fronts, then the backs. Print double-sided, flip on the short edge, cut on the marks. The backs are already mirrored so each one lands behind its own front.</p>
+        </li>
+      </ol>
+
+      <div class="sheets">
+        <figure>
+          <img src="shots/sheet-front.jpg" width="1901" height="1469" loading="lazy" alt="A US Letter sheet of four poetry bookmark fronts, with crop marks at every corner">
+          <figcaption><b>Page 1</b>Four fronts with crop marks. Backgrounds run past the cut line, so a small slip never leaves a white edge.</figcaption>
+        </figure>
+        <figure>
+          <img src="shots/sheet-back.jpg" width="1901" height="1469" loading="lazy" alt="The back page of the same sheet: four backs, in reverse order so each sits behind its front">
+          <figcaption><b>Page 2</b>The backs, in reverse order. Turn the sheet on its short edge and each back sits behind its front.</figcaption>
+        </figure>
+      </div>
+
+      <ul class="facts">
+        <li><b>Two sizes.</b> 2 × 6 in on US Letter, 50 × 180 mm on A4. Either size on either sheet.</li>
+        <li><b>Tassel hole mark.</b> One option adds a small ring where you punch.</li>
+        <li><b>Any script.</b> Arabic and Hebrew run right to left. CJK and Cyrillic render. User text is escaped.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="themes" class="band" aria-labelledby="themes-title">
+    <div class="wrap">
+      <h2 id="themes-title">Five themes, each with its own type</h2>
+      <p class="section-lede">Every image is real output from the engine. Open one to see the full print sheet.</p>
+      <div class="themes">
+        <figure class="theme">
+          <div class="pair">
+            <a href="examples/library-reading-challenge-deco.html"><img src="shots/deco-front.jpg" width="480" height="1440" loading="lazy" alt="Deco front: gold fan and frame on navy"></a>
+            <a href="examples/library-reading-challenge-deco.html"><img src="shots/deco-back.jpg" width="480" height="1440" loading="lazy" alt="Deco back: gold heading, reading log lines and library details"></a>
+          </div>
+          <figcaption><span class="id">deco</span><h3>Art deco gold</h3><p>Gold line on midnight navy: a sunburst fan, a double frame, Limelight capitals.</p><p>Good for reading challenges and launch nights.</p></figcaption>
+        </figure>
+        <figure class="theme">
+          <div class="pair">
+            <a href="examples/author-book-launch-exlibris.html"><img src="shots/exlibris-front.jpg" width="480" height="1440" loading="lazy" alt="Ex libris front: engraved book in an oval, triple rule border"></a>
+            <a href="examples/author-book-launch-exlibris.html"><img src="shots/exlibris-back.jpg" width="480" height="1440" loading="lazy" alt="Ex libris back: launch evening details in old-style type"></a>
+          </div>
+          <figcaption><span class="id">exlibris</span><h3>Ex libris engraved</h3><p>An engraved bookplate in black ink with one oxblood stamp. IM Fell type.</p><p>Good for author launches and antiquarian shops.</p></figcaption>
+        </figure>
+        <figure class="theme">
+          <div class="pair">
+            <a href="examples/poetry-quote-set-washi.html"><img src="shots/washi-front.jpg" width="480" height="1440" loading="lazy" alt="Washi front: indigo torn strip, vertical title, poem, red seal"></a>
+            <a href="examples/poetry-quote-set-washi.html"><img src="shots/washi-back.jpg" width="480" height="1440" loading="lazy" alt="Washi back: quiet heading and one line of small print"></a>
+          </div>
+          <figcaption><span class="id">washi</span><h3>Washi minimal</h3><p>Japanese paper, a torn indigo strip, a vertical title, one vermilion seal.</p><p>Good for poetry, quotes and calm shops.</p></figcaption>
+        </figure>
+        <figure class="theme">
+          <div class="pair">
+            <a href="examples/kids-reading-log-kids.html"><img src="shots/kids-front.jpg" width="480" height="1440" loading="lazy" alt="Kids front: sun, sticker panel and a stack of books"></a>
+            <a href="examples/kids-reading-log-kids.html"><img src="shots/kids-back.jpg" width="480" height="1440" loading="lazy" alt="Kids back: seven reading log lines, each with a coloured star"></a>
+          </div>
+          <figcaption><span class="id">kids</span><h3>Children's bright</h3><p>A sticker in primary colours. The hole becomes the heart of the sun.</p><p>Good for reading logs and story hours.</p></figcaption>
+        </figure>
+        <figure class="theme">
+          <div class="pair">
+            <a href="examples/bookshop-promo-academia.html"><img src="shots/academia-front.jpg" width="480" height="1440" loading="lazy" alt="Academia front: brass arched window and moon on oxblood leather"></a>
+            <a href="examples/bookshop-promo-academia.html"><img src="shots/academia-back.jpg" width="480" height="1440" loading="lazy" alt="Academia back: shop address and opening hours in italic parchment type"></a>
+          </div>
+          <figcaption><span class="id">academia</span><h3>Dark academia</h3><p>Oxblood leather, brass lines and parchment type under an arched window.</p><p>Good for bookshops and writing clubs.</p></figcaption>
+        </figure>
+        <figure class="theme theme-more">
+          <h3>Make a sixth</h3>
+          <p>A theme is one small file: a few colours, two fonts and some CSS. The tests check it for you. <a href="https://github.com/isatimur/bookmark-md/blob/main/CONTRIBUTING.md">How to add a theme</a>.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="examples" aria-labelledby="examples-title">
+    <div class="wrap">
+      <h2 id="examples-title">Five examples to start from</h2>
+      <p class="section-lede">Every name, place and phone number is invented. Open the print sheet, or copy the JSON.</p>
+      <ul class="examples">
+        <li>
+          <div><h3>Bookshop promo</h3><div class="chips"><span>academia</span><span>US Letter</span><span>2 × 6 in</span></div></div>
+          <p>A quote on the front, address and opening hours on the back.</p>
+          <div class="links"><a href="examples/bookshop-promo-academia.html">Print sheet</a><a href="https://github.com/isatimur/bookmark-md/blob/main/examples/bookshop-promo.json">JSON</a></div>
+        </li>
+        <li>
+          <div><h3>Library reading challenge</h3><div class="chips"><span>deco</span><span>US Letter</span><span>tassel mark</span></div></div>
+          <p>Eight reading log lines on the back and a stamp rule.</p>
+          <div class="links"><a href="examples/library-reading-challenge-deco.html">Print sheet</a><a href="https://github.com/isatimur/bookmark-md/blob/main/examples/library-reading-challenge.json">JSON</a></div>
+        </li>
+        <li>
+          <div><h3>Author book launch</h3><div class="chips"><span>exlibris</span><span>A4</span><span>50 × 180 mm</span></div></div>
+          <p>A new novel on the front, the launch evening on the back.</p>
+          <div class="links"><a href="examples/author-book-launch-exlibris.html">Print sheet</a><a href="https://github.com/isatimur/bookmark-md/blob/main/examples/author-book-launch.json">JSON</a></div>
+        </li>
+        <li>
+          <div><h3>Poetry quote set</h3><div class="chips"><span>washi</span><span>US Letter</span><span>four poems</span></div></div>
+          <p>Four different short poems on one sheet, one for each season.</p>
+          <div class="links"><a href="examples/poetry-quote-set-washi.html">Print sheet</a><a href="https://github.com/isatimur/bookmark-md/blob/main/examples/poetry-quote-set.json">JSON</a></div>
+        </li>
+        <li>
+          <div><h3>Kids' reading log</h3><div class="chips"><span>kids</span><span>A4</span><span>50 × 180 mm</span></div></div>
+          <p>Seven lines to write a title and colour a star.</p>
+          <div class="links"><a href="examples/kids-reading-log-kids.html">Print sheet</a><a href="https://github.com/isatimur/bookmark-md/blob/main/examples/kids-reading-log.json">JSON</a></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="install" class="band" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Install</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/bookmark-md
+/plugin install bookmark-md@bookmark-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/bookmark-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/bookmark-md render shop.json --out shop.html</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. Playwright is optional, for PDF export.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark">bookmark-md</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/bookmark-md">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

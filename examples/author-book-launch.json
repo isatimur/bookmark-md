@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/bookmark-md/main/schema/bookmark-md.schema.json",
+  "theme": "exlibris",
+  "sheet": "a4",
+  "tassel": true,
+  "lang": "en",
+  "bookmarks": [
+    {
+      "kicker": "A new novel",
+      "title": "The Salt Orchard",
+      "quote": "Some gardens grow only what the sea allows.",
+      "author": "Imogen Vale",
+      "brand": "Out in spring",
+      "back": {
+        "heading": "Launch evening",
+        "text": "Imogen Vale reads from The Salt Orchard and signs copies. Wine and small plates.",
+        "details": [
+          "Friday 20 June, 19:00",
+          "The Lantern Page, 12 Cobbler's Row",
+          "Free. Please reserve a seat.",
+          "launch.saltorchard.example.com"
+        ],
+        "footer": "The Salt Orchard · Imogen Vale"
+      }
+    }
+  ]
+}

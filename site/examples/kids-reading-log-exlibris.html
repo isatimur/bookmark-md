@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My reading log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&amp;family=IM+Fell+English+SC&amp;display=swap">
+<style>
+@page{size:297mm 210mm;margin:0}
+:root{--page-w:297mm;--page-h:210mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#dcdad4;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.sheets{display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px}
+.sheet{position:relative;flex:none;width:var(--sw);height:var(--sh);background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 40px rgba(0,0,0,.16)}
+.bm{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h)}
+.marks{position:absolute;inset:0;pointer-events:none}
+.sheet-note{position:absolute;left:0;right:0;bottom:3.2mm;text-align:center;font-size:6.4pt;letter-spacing:.04em;color:#8b8d92}
+.face{--bleed:3mm;position:relative;width:100%;height:100%;display:flex;flex-direction:column;overflow-wrap:normal;
+  font-size:calc(var(--k) * var(--scale,1) * 8pt);--hole-room:0mm}
+.face.has-hole{--hole-room:calc(var(--k) * 7mm)}
+.face-bg{position:absolute;inset:calc(var(--bleed) * -1);z-index:0}
+.face-deco{position:absolute;inset:0;z-index:1;pointer-events:none}
+.face-main{position:relative;z-index:2;flex:1 1 auto;min-height:0;min-width:0;overflow:hidden;display:flex;flex-direction:column}
+.face-main::before,.face-main::after{content:"";flex:1 1 0;min-height:0}
+.face-main::after{flex-grow:1.4}
+.face-main>*{max-width:100%}
+.face-main .text,.face-main .quote{overflow-wrap:break-word}
+.face-main ul,.face-main ol{list-style:none}
+.face-main p+p,.face-main p+ul,.face-main ul+p{margin-top:.6em}
+.brand,.foot{position:relative;z-index:2;flex:none;line-height:1.45}
+.hole{position:absolute;z-index:3;left:50%;top:calc(var(--k) * 9mm);width:calc(var(--k) * 4mm);height:calc(var(--k) * 4mm);margin:calc(var(--k) * -2mm) 0 0 calc(var(--k) * -2mm);
+  border:.22mm solid var(--hole-ink,#8a8a8a);border-radius:50%}
+.hole::after{content:"";position:absolute;left:50%;top:50%;width:.5mm;height:.5mm;margin:-.25mm 0 0 -.25mm;border-radius:50%;background:var(--hole-ink,#8a8a8a)}
+.preview{display:flex;flex-direction:column;align-items:center;gap:14px}
+.preview .pair{display:flex;gap:14px}
+.preview .bm{position:relative;left:auto;top:auto;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.1),0 12px 28px rgba(0,0,0,.18)}
+.preview .face{--bleed:0mm}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+.previews{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;padding:40px 16px}
+@media print{
+  html,body{width:var(--page-w);height:var(--page-h);background:#fff}
+  .sheets{display:block;padding:0}
+  .sheet{box-shadow:none;break-inside:avoid}
+  .sheet+.sheet{break-before:page}
+}
+
+.theme-exlibris{--hole-ink:#7b2230;color:#1d1b19;font-family:"IM Fell English","Iowan Old Style","Palatino Linotype",Georgia,"Noto Naskh Arabic","Noto Serif Hebrew","Noto Serif JP",serif;text-align:center;
+  padding:calc(var(--k)*8mm) calc(var(--k)*9mm) calc(var(--k)*8mm)}
+.theme-exlibris.front{padding-top:calc(var(--k)*49mm)}
+.theme-exlibris.back{padding-top:calc(var(--k)*12mm + var(--hole-room))}
+.theme-exlibris .face-bg{background:radial-gradient(ellipse 95% 85% at 50% 45%,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 55%,rgba(110,84,40,.2) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .16 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"),#efe9db}
+.theme-exlibris .vignette{position:absolute;left:calc(var(--k)*7mm);top:calc(var(--k)*5.2mm);width:calc(100% - var(--k)*14mm);height:auto}
+.theme-exlibris.back .vignette{display:none}
+.theme-exlibris .frame{position:absolute;inset:calc(var(--k)*3mm);border:.8mm solid #1d1b19}
+.theme-exlibris .frame::before{content:"";position:absolute;inset:calc(var(--k)*1mm);border:.55mm dotted #1d1b19}
+.theme-exlibris .frame::after{content:"";position:absolute;inset:calc(var(--k)*2.4mm);border:.14mm solid #1d1b19}
+.theme-exlibris .cn{position:absolute;width:calc(var(--k)*5.4mm);height:calc(var(--k)*5.4mm)}
+.theme-exlibris .cn svg{display:block;width:100%;height:100%}
+.theme-exlibris .cn.tl{top:calc(var(--k)*.3mm);left:calc(var(--k)*.3mm)}
+.theme-exlibris .cn.tr{top:calc(var(--k)*.3mm);right:calc(var(--k)*.3mm)}
+.theme-exlibris .cn.bl{bottom:calc(var(--k)*.3mm);left:calc(var(--k)*.3mm)}
+.theme-exlibris .cn.br{bottom:calc(var(--k)*.3mm);right:calc(var(--k)*.3mm)}
+
+.theme-exlibris .plate{position:absolute;left:0;right:0;top:calc(var(--k)*37mm);text-align:center;font-family:"IM Fell English SC","IM Fell English",serif;font-size:.86em;letter-spacing:.36em;text-indent:.36em;color:#7b2230;padding-bottom:1.5em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 12'%3E%3Cpath d='M0 6H22M38 6H60' stroke='%231d1b19' stroke-width='.7'/%3E%3Cpath d='M30 1l5 5-5 5-5-5z' fill='none' stroke='%231d1b19' stroke-width='.8'/%3E%3Ccircle cx='30' cy='6' r='1.2' fill='%237b2230'/%3E%3Ccircle cx='23' cy='6' r='1' fill='%231d1b19'/%3E%3Ccircle cx='37' cy='6' r='1' fill='%231d1b19'/%3E%3C/svg%3E") 50% 100%/9em 1em no-repeat}
+.theme-exlibris .kicker{font-family:"IM Fell English SC","IM Fell English",serif;font-size:.8em;letter-spacing:.18em;margin-bottom:.7em}
+.theme-exlibris .title{font-style:italic;font-weight:400;font-size:2.45em;line-height:1.04;text-wrap:balance;margin-bottom:.12em}
+.theme-exlibris .quote{font-size:1.08em;line-height:1.42;margin-top:.55em;text-wrap:pretty}
+.theme-exlibris.has-title .quote{font-style:italic;font-size:1em}
+.theme-exlibris.no-title .quote{font-size:1.28em;font-style:italic}
+.theme-exlibris .author{font-family:"IM Fell English SC","IM Fell English",serif;font-size:.86em;letter-spacing:.2em;margin-top:1.2em;color:#7b2230}
+.theme-exlibris .brand{margin:0 auto;padding:1.15em 0 0;width:100%;font-family:"IM Fell English SC","IM Fell English",serif;font-size:.78em;letter-spacing:.2em;text-align:center;border-top:.14mm solid #1d1b19}
+.theme-exlibris .heading{font-family:"IM Fell English SC","IM Fell English",serif;font-size:1.28em;letter-spacing:.14em;font-weight:400;margin-bottom:.9em;padding-bottom:1.4em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 12'%3E%3Cpath d='M0 6H22M38 6H60' stroke='%231d1b19' stroke-width='.7'/%3E%3Cpath d='M30 1l5 5-5 5-5-5z' fill='none' stroke='%231d1b19' stroke-width='.8'/%3E%3Ccircle cx='30' cy='6' r='1.2' fill='%237b2230'/%3E%3Ccircle cx='23' cy='6' r='1' fill='%231d1b19'/%3E%3Ccircle cx='37' cy='6' r='1' fill='%231d1b19'/%3E%3C/svg%3E") 50% 100%/9em 1em no-repeat;text-wrap:balance}
+.theme-exlibris .mark-only{font-size:1.6em;font-style:italic;font-family:"IM Fell English",serif;letter-spacing:0;background:none;padding:0}
+.theme-exlibris .text{font-size:1em;line-height:1.45}
+.theme-exlibris .text li{position:relative;padding-inline-start:1.2em;text-align:start}
+.theme-exlibris .text li::before{content:"";position:absolute;inset-inline-start:.15em;top:.55em;width:.34em;height:.34em;background:#7b2230;transform:rotate(45deg)}
+.theme-exlibris .log{margin-top:1em;align-self:stretch;counter-reset:ln}
+.theme-exlibris .log-label{font-family:"IM Fell English SC","IM Fell English",serif;font-size:.78em;letter-spacing:.16em;color:#7b2230}
+.theme-exlibris .log-lines li{height:2.4em;border-bottom:.15mm solid #1d1b19;counter-increment:ln;text-align:start;position:relative}
+.theme-exlibris .log-lines li::before{content:counter(ln);position:absolute;inset-inline-start:0;bottom:.15em;font-style:italic;font-size:.82em;color:#7b2230}
+.theme-exlibris .details{margin-top:1.2em;font-size:.94em;line-height:1.38}
+.theme-exlibris .details li+li{margin-top:.55em}
+.theme-exlibris .foot{margin:0 auto;padding-top:1em;width:100%;font-style:italic;font-size:.88em;text-align:center;border-top:.14mm solid #1d1b19}
+
+</style>
+</head>
+<body>
+
+<main class="sheets">
+<section class="sheet" id="sheet-front" aria-label="Fronts" style="--sw:297mm;--sh:210mm;--w:50mm;--h:180mm;--k:1.0000">
+<div class="bm" style="--x:27.5mm;--y:15mm"><div class="face front theme-exlibris has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><i class="frame"></i><span class="cn tl"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn tr"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn bl"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn br"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><svg class="vignette" viewBox="0 0 100 48" aria-hidden="true">
+<defs><clipPath id="xl-oval"><ellipse cx="50" cy="24" rx="35" ry="21.5"/></clipPath></defs>
+<g fill="none" stroke="#1d1b19" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="24" rx="37.5" ry="23.5" stroke-width=".9"/>
+<ellipse cx="50" cy="24" rx="35" ry="21.5" stroke-width=".3"/>
+<path d="M57 24L84 24M56.97 24.44L75.9 25.63M56.89 24.87L83.48 28.25M56.76 25.29L75.11 28.85M56.58 25.71L81.95 32.37M56.34 26.11L73.56 31.91M56.06 26.5L79.44 36.24M55.73 26.87L71.3 34.74M55.36 27.21L76.05 39.74M54.95 27.54L68.38 37.24M54.5 27.83L71.85 42.75M54.02 28.1L64.91 39.33M53.5 28.33L67 45.2M52.96 28.53L60.99 40.97M52.39 28.7L61.63 47M51.81 28.83L56.73 42.08M51.22 28.92L55.9 48.11M50.61 28.98L52.27 42.65M50 29L50 48.48M49.39 28.98L47.73 42.65M48.78 28.92L44.1 48.11M48.19 28.83L43.27 42.08M47.61 28.7L38.37 47M47.04 28.53L39.01 40.97M46.5 28.33L33 45.2M45.98 28.1L35.09 39.33M45.5 27.83L28.15 42.75M45.05 27.54L31.62 37.24M44.64 27.21L23.95 39.74M44.27 26.87L28.7 34.74M43.94 26.5L20.56 36.24M43.66 26.11L26.44 31.91M43.42 25.71L18.05 32.37M43.24 25.29L24.89 28.85M43.11 24.87L16.52 28.25M43.03 24.44L24.1 25.63M43 24L16 24M43.03 23.56L24.1 22.37M43.11 23.13L16.52 19.75M43.24 22.71L24.89 19.15M43.42 22.29L18.05 15.63M43.66 21.89L26.44 16.09M43.94 21.5L20.56 11.76M44.27 21.13L28.7 13.26M44.64 20.79L23.95 8.26M45.05 20.46L31.62 10.76M45.5 20.17L28.15 5.25M45.98 19.9L35.09 8.67M46.5 19.67L33 2.8M47.04 19.47L39.01 7.03M47.61 19.3L38.37 1M48.19 19.17L43.27 5.92M48.78 19.08L44.1 -0.11M49.39 19.02L47.73 5.35M50 19L50 -0.48M50.61 19.02L52.27 5.35M51.22 19.08L55.9 -0.11M51.81 19.17L56.73 5.92M52.39 19.3L61.63 1M52.96 19.47L60.99 7.03M53.5 19.67L67 2.8M54.02 19.9L64.91 8.67M54.5 20.17L71.85 5.25M54.95 20.46L68.38 10.76M55.36 20.79L76.05 8.26M55.73 21.13L71.3 13.26M56.06 21.5L79.44 11.76M56.34 21.89L73.56 16.09M56.58 22.29L81.95 15.63M56.76 22.71L75.11 19.15M56.89 23.13L83.48 19.75M56.97 23.56L75.9 22.37" stroke-width=".22" clip-path="url(#xl-oval)"/>
+<path d="M12 34.6C25 31.6 40 32.6 50 37.4C60 32.6 75 31.6 88 34.6L88 36.6C75 33.6 60 34.6 50 39.4C40 34.6 25 33.6 12 36.6Z" fill="#efe9db" stroke-width=".7"/>
+<path d="M18 34L18 20.6C30 18.4 42 19.2 50 23.4L50 37.2C42 32.8 30 32.2 18 34Z" fill="#efe9db" stroke-width=".8"/>
+<path d="M82 34L82 20.6C70 18.4 58 19.2 50 23.4L50 37.2C58 32.8 70 32.2 82 34Z" fill="#efe9db" stroke-width=".8"/>
+<path d="M21 27.6Q34 23.6 47 28.6M21 30.2Q34 26.2 47 31.2M21 32.8Q34 28.8 47 33.8M21 35.4Q34 31.4 47 36.4M21 38Q34 34 47 39M79 27.6Q66 23.6 53 28.6M79 30.2Q66 26.2 53 31.2M79 32.8Q66 28.8 53 33.8M79 35.4Q66 31.4 53 36.4M79 38Q66 34 53 39" stroke-width=".28"/>
+<path d="M26 40.4L74 40.4M32 42.2L68 42.2M38 44L62 44" stroke-width=".3" opacity=".8"/>
+</g></svg><p class="plate" dir="ltr">Ex Libris</p></div>
+<div class="face-main">
+<p class="kicker" dir="auto">Story Hour Club</p>
+<h2 class="title" dir="auto">My reading log</h2>
+<blockquote class="quote" dir="auto">Every book is a new adventure!</blockquote>
+<p class="author" dir="auto">Mr Pickle&#39;s Library</p>
+</div>
+<p class="brand" dir="auto">Read · Colour · Share</p>
+
+</div></div>
+<div class="bm" style="--x:91.5mm;--y:15mm"><div class="face front theme-exlibris has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><i class="frame"></i><span class="cn tl"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn tr"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn bl"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn br"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><svg class="vignette" viewBox="0 0 100 48" aria-hidden="true">
+<defs><clipPath id="xl-oval"><ellipse cx="50" cy="24" rx="35" ry="21.5"/></clipPath></defs>
+<g fill="none" stroke="#1d1b19" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="24" rx="37.5" ry="23.5" stroke-width=".9"/>
+<ellipse cx="50" cy="24" rx="35" ry="21.5" stroke-width=".3"/>
+<path d="M57 24L84 24M56.97 24.44L75.9 25.63M56.89 24.87L83.48 28.25M56.76 25.29L75.11 28.85M56.58 25.71L81.95 32.37M56.34 26.11L73.56 31.91M56.06 26.5L79.44 36.24M55.73 26.87L71.3 34.74M55.36 27.21L76.05 39.74M54.95 27.54L68.38 37.24M54.5 27.83L71.85 42.75M54.02 28.1L64.91 39.33M53.5 28.33L67 45.2M52.96 28.53L60.99 40.97M52.39 28.7L61.63 47M51.81 28.83L56.73 42.08M51.22 28.92L55.9 48.11M50.61 28.98L52.27 42.65M50 29L50 48.48M49.39 28.98L47.73 42.65M48.78 28.92L44.1 48.11M48.19 28.83L43.27 42.08M47.61 28.7L38.37 47M47.04 28.53L39.01 40.97M46.5 28.33L33 45.2M45.98 28.1L35.09 39.33M45.5 27.83L28.15 42.75M45.05 27.54L31.62 37.24M44.64 27.21L23.95 39.74M44.27 26.87L28.7 34.74M43.94 26.5L20.56 36.24M43.66 26.11L26.44 31.91M43.42 25.71L18.05 32.37M43.24 25.29L24.89 28.85M43.11 24.87L16.52 28.25M43.03 24.44L24.1 25.63M43 24L16 24M43.03 23.56L24.1 22.37M43.11 23.13L16.52 19.75M43.24 22.71L24.89 19.15M43.42 22.29L18.05 15.63M43.66 21.89L26.44 16.09M43.94 21.5L20.56 11.76M44.27 21.13L28.7 13.26M44.64 20.79L23.95 8.26M45.05 20.46L31.62 10.76M45.5 20.17L28.15 5.25M45.98 19.9L35.09 8.67M46.5 19.67L33 2.8M47.04 19.47L39.01 7.03M47.61 19.3L38.37 1M48.19 19.17L43.27 5.92M48.78 19.08L44.1 -0.11M49.39 19.02L47.73 5.35M50 19L50 -0.48M50.61 19.02L52.27 5.35M51.22 19.08L55.9 -0.11M51.81 19.17L56.73 5.92M52.39 19.3L61.63 1M52.96 19.47L60.99 7.03M53.5 19.67L67 2.8M54.02 19.9L64.91 8.67M54.5 20.17L71.85 5.25M54.95 20.46L68.38 10.76M55.36 20.79L76.05 8.26M55.73 21.13L71.3 13.26M56.06 21.5L79.44 11.76M56.34 21.89L73.56 16.09M56.58 22.29L81.95 15.63M56.76 22.71L75.11 19.15M56.89 23.13L83.48 19.75M56.97 23.56L75.9 22.37" stroke-width=".22" clip-path="url(#xl-oval)"/>
+<path d="M12 34.6C25 31.6 40 32.6 50 37.4C60 32.6 75 31.6 88 34.6L88 36.6C75 33.6 60 34.6 50 39.4C40 34.6 25 33.6 12 36.6Z" fill="#efe9db" stroke-width=".7"/>
+<path d="M18 34L18 20.6C30 18.4 42 19.2 50 23.4L50 37.2C42 32.8 30 32.2 18 34Z" fill="#efe9db" stroke-width=".8"/>
+<path d="M82 34L82 20.6C70 18.4 58 19.2 50 23.4L50 37.2C58 32.8 70 32.2 82 34Z" fill="#efe9db" stroke-width=".8"/>
+<path d="M21 27.6Q34 23.6 47 28.6M21 30.2Q34 26.2 47 31.2M21 32.8Q34 28.8 47 33.8M21 35.4Q34 31.4 47 36.4M21 38Q34 34 47 39M79 27.6Q66 23.6 53 28.6M79 30.2Q66 26.2 53 31.2M79 32.8Q66 28.8 53 33.8M79 35.4Q66 31.4 53 36.4M79 38Q66 34 53 39" stroke-width=".28"/>
+<path d="M26 40.4L74 40.4M32 42.2L68 42.2M38 44L62 44" stroke-width=".3" opacity=".8"/>
+</g></svg><p class="plate" dir="ltr">Ex Libris</p></div>
+<div class="face-main">
+<p class="kicker" dir="auto">Story Hour Club</p>
+<h2 class="title" dir="auto">My reading log</h2>
+<blockquote class="quote" dir="auto">Every book is a new adventure!</blockquote>
+<p class="author" dir="auto">Mr Pickle&#39;s Library</p>
+</div>
+<p class="brand" dir="auto">Read · Colour · Share</p>
+
+</div></div>
+<div class="bm" style="--x:155.5mm;--y:15mm"><div class="face front theme-exlibris has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><i class="frame"></i><span class="cn tl"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn tr"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn bl"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn br"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><svg class="vignette" viewBox="0 0 100 48" aria-hidden="true">
+<defs><clipPath id="xl-oval"><ellipse cx="50" cy="24" rx="35" ry="21.5"/></clipPath></defs>
+<g fill="none" stroke="#1d1b19" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="24" rx="37.5" ry="23.5" stroke-width=".9"/>
+<ellipse cx="50" cy="24" rx="35" ry="21.5" stroke-width=".3"/>
+<path d="M57 24L84 24M56.97 24.44L75.9 25.63M56.89 24.87L83.48 28.25M56.76 25.29L75.11 28.85M56.58 25.71L81.95 32.37M56.34 26.11L73.56 31.91M56.06 26.5L79.44 36.24M55.73 26.87L71.3 34.74M55.36 27.21L76.05 39.74M54.95 27.54L68.38 37.24M54.5 27.83L71.85 42.75M54.02 28.1L64.91 39.33M53.5 28.33L67 45.2M52.96 28.53L60.99 40.97M52.39 28.7L61.63 47M51.81 28.83L56.73 42.08M51.22 28.92L55.9 48.11M50.61 28.98L52.27 42.65M50 29L50 48.48M49.39 28.98L47.73 42.65M48.78 28.92L44.1 48.11M48.19 28.83L43.27 42.08M47.61 28.7L38.37 47M47.04 28.53L39.01 40.97M46.5 28.33L33 45.2M45.98 28.1L35.09 39.33M45.5 27.83L28.15 42.75M45.05 27.54L31.62 37.24M44.64 27.21L23.95 39.74M44.27 26.87L28.7 34.74M43.94 26.5L20.56 36.24M43.66 26.11L26.44 31.91M43.42 25.71L18.05 32.37M43.24 25.29L24.89 28.85M43.11 24.87L16.52 28.25M43.03 24.44L24.1 25.63M43 24L16 24M43.03 23.56L24.1 22.37M43.11 23.13L16.52 19.75M43.24 22.71L24.89 19.15M43.42 22.29L18.05 15.63M43.66 21.89L26.44 16.09M43.94 21.5L20.56 11.76M44.27 21.13L28.7 13.26M44.64 20.79L23.95 8.26M45.05 20.46L31.62 10.76M45.5 20.17L28.15 5.25M45.98 19.9L35.09 8.67M46.5 19.67L33 2.8M47.04 19.47L39.01 7.03M47.61 19.3L38.37 1M48.19 19.17L43.27 5.92M48.78 19.08L44.1 -0.11M49.39 19.02L47.73 5.35M50 19L50 -0.48M50.61 19.02L52.27 5.35M51.22 19.08L55.9 -0.11M51.81 19.17L56.73 5.92M52.39 19.3L61.63 1M52.96 19.47L60.99 7.03M53.5 19.67L67 2.8M54.02 19.9L64.91 8.67M54.5 20.17L71.85 5.25M54.95 20.46L68.38 10.76M55.36 20.79L76.05 8.26M55.73 21.13L71.3 13.26M56.06 21.5L79.44 11.76M56.34 21.89L73.56 16.09M56.58 22.29L81.95 15.63M56.76 22.71L75.11 19.15M56.89 23.13L83.48 19.75M56.97 23.56L75.9 22.37" stroke-width=".22" clip-path="url(#xl-oval)"/>
+<path d="M12 34.6C25 31.6 40 32.6 50 37.4C60 32.6 75 31.6 88 34.6L88 36.6C75 33.6 60 34.6 50 39.4C40 34.6 25 33.6 12 36.6Z" fill="#efe9db" stroke-width=".7"/>
+<path d="M18 34L18 20.6C30 18.4 42 19.2 50 23.4L50 37.2C42 32.8 30 32.2 18 34Z" fill="#efe9db" stroke-width=".8"/>
+<path d="M82 34L82 20.6C70 18.4 58 19.2 50 23.4L50 37.2C58 32.8 70 32.2 82 34Z" fill="#efe9db" stroke-width=".8"/>
+<path d="M21 27.6Q34 23.6 47 28.6M21 30.2Q34 26.2 47 31.2M21 32.8Q34 28.8 47 33.8M21 35.4Q34 31.4 47 36.4M21 38Q34 34 47 39M79 27.6Q66 23.6 53 28.6M79 30.2Q66 26.2 53 31.2M79 32.8Q66 28.8 53 33.8M79 35.4Q66 31.4 53 36.4M79 38Q66 34 53 39" stroke-width=".28"/>
+<path d="M26 40.4L74 40.4M32 42.2L68 42.2M38 44L62 44" stroke-width=".3" opacity=".8"/>
+</g></svg><p class="plate" dir="ltr">Ex Libris</p></div>
+<div class="face-main">
+<p class="kicker" dir="auto">Story Hour Club</p>
+<h2 class="title" dir="auto">My reading log</h2>
+<blockquote class="quote" dir="auto">Every book is a new adventure!</blockquote>
+<p class="author" dir="auto">Mr Pickle&#39;s Library</p>
+</div>
+<p class="brand" dir="auto">Read · Colour · Share</p>
+
+</div></div>
+<div class="bm" style="--x:219.5mm;--y:15mm"><div class="face front theme-exlibris has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><i class="frame"></i><span class="cn tl"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn tr"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn bl"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn br"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><svg class="vignette" viewBox="0 0 100 48" aria-hidden="true">
+<defs><clipPath id="xl-oval"><ellipse cx="50" cy="24" rx="35" ry="21.5"/></clipPath></defs>
+<g fill="none" stroke="#1d1b19" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="24" rx="37.5" ry="23.5" stroke-width=".9"/>
+<ellipse cx="50" cy="24" rx="35" ry="21.5" stroke-width=".3"/>
+<path d="M57 24L84 24M56.97 24.44L75.9 25.63M56.89 24.87L83.48 28.25M56.76 25.29L75.11 28.85M56.58 25.71L81.95 32.37M56.34 26.11L73.56 31.91M56.06 26.5L79.44 36.24M55.73 26.87L71.3 34.74M55.36 27.21L76.05 39.74M54.95 27.54L68.38 37.24M54.5 27.83L71.85 42.75M54.02 28.1L64.91 39.33M53.5 28.33L67 45.2M52.96 28.53L60.99 40.97M52.39 28.7L61.63 47M51.81 28.83L56.73 42.08M51.22 28.92L55.9 48.11M50.61 28.98L52.27 42.65M50 29L50 48.48M49.39 28.98L47.73 42.65M48.78 28.92L44.1 48.11M48.19 28.83L43.27 42.08M47.61 28.7L38.37 47M47.04 28.53L39.01 40.97M46.5 28.33L33 45.2M45.98 28.1L35.09 39.33M45.5 27.83L28.15 42.75M45.05 27.54L31.62 37.24M44.64 27.21L23.95 39.74M44.27 26.87L28.7 34.74M43.94 26.5L20.56 36.24M43.66 26.11L26.44 31.91M43.42 25.71L18.05 32.37M43.24 25.29L24.89 28.85M43.11 24.87L16.52 28.25M43.03 24.44L24.1 25.63M43 24L16 24M43.03 23.56L24.1 22.37M43.11 23.13L16.52 19.75M43.24 22.71L24.89 19.15M43.42 22.29L18.05 15.63M43.66 21.89L26.44 16.09M43.94 21.5L20.56 11.76M44.27 21.13L28.7 13.26M44.64 20.79L23.95 8.26M45.05 20.46L31.62 10.76M45.5 20.17L28.15 5.25M45.98 19.9L35.09 8.67M46.5 19.67L33 2.8M47.04 19.47L39.01 7.03M47.61 19.3L38.37 1M48.19 19.17L43.27 5.92M48.78 19.08L44.1 -0.11M49.39 19.02L47.73 5.35M50 19L50 -0.48M50.61 19.02L52.27 5.35M51.22 19.08L55.9 -0.11M51.81 19.17L56.73 5.92M52.39 19.3L61.63 1M52.96 19.47L60.99 7.03M53.5 19.67L67 2.8M54.02 19.9L64.91 8.67M54.5 20.17L71.85 5.25M54.95 20.46L68.38 10.76M55.36 20.79L76.05 8.26M55.73 21.13L71.3 13.26M56.06 21.5L79.44 11.76M56.34 21.89L73.56 16.09M56.58 22.29L81.95 15.63M56.76 22.71L75.11 19.15M56.89 23.13L83.48 19.75M56.97 23.56L75.9 22.37" stroke-width=".22" clip-path="url(#xl-oval)"/>
+<path d="M12 34.6C25 31.6 40 32.6 50 37.4C60 32.6 75 31.6 88 34.6L88 36.6C75 33.6 60 34.6 50 39.4C40 34.6 25 33.6 12 36.6Z" fill="#efe9db" stroke-width=".7"/>
+<path d="M18 34L18 20.6C30 18.4 42 19.2 50 23.4L50 37.2C42 32.8 30 32.2 18 34Z" fill="#efe9db" stroke-width=".8"/>
+<path d="M82 34L82 20.6C70 18.4 58 19.2 50 23.4L50 37.2C58 32.8 70 32.2 82 34Z" fill="#efe9db" stroke-width=".8"/>
+<path d="M21 27.6Q34 23.6 47 28.6M21 30.2Q34 26.2 47 31.2M21 32.8Q34 28.8 47 33.8M21 35.4Q34 31.4 47 36.4M21 38Q34 34 47 39M79 27.6Q66 23.6 53 28.6M79 30.2Q66 26.2 53 31.2M79 32.8Q66 28.8 53 33.8M79 35.4Q66 31.4 53 36.4M79 38Q66 34 53 39" stroke-width=".28"/>
+<path d="M26 40.4L74 40.4M32 42.2L68 42.2M38 44L62 44" stroke-width=".3" opacity=".8"/>
+</g></svg><p class="plate" dir="ltr">Ex Libris</p></div>
+<div class="face-main">
+<p class="kicker" dir="auto">Story Hour Club</p>
+<h2 class="title" dir="auto">My reading log</h2>
+<blockquote class="quote" dir="auto">Every book is a new adventure!</blockquote>
+<p class="author" dir="auto">Mr Pickle&#39;s Library</p>
+</div>
+<p class="brand" dir="auto">Read · Colour · Share</p>
+
+</div></div>
+<svg class="marks" viewBox="0 0 297 210" width="297mm" height="210mm" aria-hidden="true"><path d="M24 15h-3M27.5 11.5v-3M24 195h-3M27.5 198.5v3M81 15h3M77.5 11.5v-3M81 195h3M77.5 198.5v3M88 15h-3M91.5 11.5v-3M88 195h-3M91.5 198.5v3M145 15h3M141.5 11.5v-3M145 195h3M141.5 198.5v3M152 15h-3M155.5 11.5v-3M152 195h-3M155.5 198.5v3M209 15h3M205.5 11.5v-3M209 195h3M205.5 198.5v3M216 15h-3M219.5 11.5v-3M216 195h-3M219.5 198.5v3M273 15h3M269.5 11.5v-3M273 195h3M269.5 198.5v3" fill="none" stroke="#000" stroke-width=".18"/></svg>
+<p class="sheet-note" dir="ltr">Front · print double-sided, flip on the short edge · cut on the marks</p>
+</section>
+<section class="sheet" id="sheet-back" aria-label="Backs" style="--sw:297mm;--sh:210mm;--w:50mm;--h:180mm;--k:1.0000">
+<div class="bm" style="--x:27.5mm;--y:15mm"><div class="face back theme-exlibris has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><i class="frame"></i><span class="cn tl"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn tr"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn bl"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn br"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span></div>
+<div class="face-main">
+<h3 class="heading" dir="auto">Books I have read</h3>
+<div class="log"><p class="log-label" dir="auto">Write the title. Colour a star!</p><ol class="log-lines"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol></div>
+<ul class="details"><li dir="auto">Show your log at Story Hour</li></ul>
+</div>
+<p class="foot" dir="auto">Keep reading, little explorer</p>
+
+</div></div>
+<div class="bm" style="--x:91.5mm;--y:15mm"><div class="face back theme-exlibris has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><i class="frame"></i><span class="cn tl"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn tr"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn bl"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn br"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span></div>
+<div class="face-main">
+<h3 class="heading" dir="auto">Books I have read</h3>
+<div class="log"><p class="log-label" dir="auto">Write the title. Colour a star!</p><ol class="log-lines"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol></div>
+<ul class="details"><li dir="auto">Show your log at Story Hour</li></ul>
+</div>
+<p class="foot" dir="auto">Keep reading, little explorer</p>
+
+</div></div>
+<div class="bm" style="--x:155.5mm;--y:15mm"><div class="face back theme-exlibris has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><i class="frame"></i><span class="cn tl"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn tr"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn bl"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn br"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span></div>
+<div class="face-main">
+<h3 class="heading" dir="auto">Books I have read</h3>
+<div class="log"><p class="log-label" dir="auto">Write the title. Colour a star!</p><ol class="log-lines"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol></div>
+<ul class="details"><li dir="auto">Show your log at Story Hour</li></ul>
+</div>
+<p class="foot" dir="auto">Keep reading, little explorer</p>
+
+</div></div>
+<div class="bm" style="--x:219.5mm;--y:15mm"><div class="face back theme-exlibris has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><i class="frame"></i><span class="cn tl"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn tr"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn bl"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span><span class="cn br"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="#efe9db" stroke="#1d1b19" stroke-width="1.4"/><path d="M10 3.5L11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4Z" fill="#1d1b19"/></svg></span></div>
+<div class="face-main">
+<h3 class="heading" dir="auto">Books I have read</h3>
+<div class="log"><p class="log-label" dir="auto">Write the title. Colour a star!</p><ol class="log-lines"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol></div>
+<ul class="details"><li dir="auto">Show your log at Story Hour</li></ul>
+</div>
+<p class="foot" dir="auto">Keep reading, little explorer</p>
+
+</div></div>
+<svg class="marks" viewBox="0 0 297 210" width="297mm" height="210mm" aria-hidden="true"><path d="M24 15h-3M27.5 11.5v-3M24 195h-3M27.5 198.5v3M81 15h3M77.5 11.5v-3M81 195h3M77.5 198.5v3M88 15h-3M91.5 11.5v-3M88 195h-3M91.5 198.5v3M145 15h3M141.5 11.5v-3M145 195h3M141.5 198.5v3M152 15h-3M155.5 11.5v-3M152 195h-3M155.5 198.5v3M209 15h3M205.5 11.5v-3M209 195h3M205.5 198.5v3M216 15h-3M219.5 11.5v-3M216 195h-3M219.5 198.5v3M273 15h3M269.5 11.5v-3M273 195h3M269.5 198.5v3" fill="none" stroke="#000" stroke-width=".18"/></svg>
+<p class="sheet-note" dir="ltr">Back · print double-sided, flip on the short edge · cut on the marks</p>
+</section>
+</main>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.face').forEach(function(f){var m=f.querySelector('.face-main');var s=1;function over(){return m&&(m.scrollHeight>m.clientHeight+1||m.scrollWidth>m.clientWidth+1)}f.style.setProperty('--scale','1');while(over()&&s>0.56){s=Math.round((s-0.03)*100)/100;f.style.setProperty('--scale',String(s));}f.setAttribute('data-scale',String(s));if(over())bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

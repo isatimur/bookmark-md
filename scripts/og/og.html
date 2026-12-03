@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bookmark social preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Figtree:wght@500;600&family=Young+Serif&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body { background: #0f1512; color: #efe8d8; font-family: "Figtree", system-ui, sans-serif; position: relative; }
+  .copy { position: absolute; left: 76px; top: 0; bottom: 0; width: 590px; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+  .name { font: 500 22px/1 "DM Mono", ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: #d9b45a; display: flex; align-items: center; gap: 12px; }
+  .name::before { content: ""; width: 16px; height: 30px; background: #e2492f; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
+  h1 { font: 400 82px/1 "Young Serif", Georgia, serif; letter-spacing: -.02em; }
+  h1 em { font-style: normal; color: #e2492f; }
+  p { font-size: 29px; line-height: 1.32; color: #d3cebd; max-width: 540px; }
+  .stand { position: absolute; right: 56px; bottom: 120px; display: flex; gap: 22px; align-items: flex-end; }
+  .stand img { width: 150px; border-radius: 3px; box-shadow: 0 18px 30px rgba(0,0,0,.55); }
+  .stand img:nth-child(1) { transform: rotate(-3deg); margin-bottom: 10px; }
+  .stand img:nth-child(2) { transform: rotate(1.5deg); margin-bottom: 70px; }
+  .stand img:nth-child(3) { transform: rotate(-1.5deg); margin-bottom: 30px; }
+  .stand img:nth-child(4) { transform: rotate(2.5deg); margin-bottom: 90px; }
+  .book { position: absolute; right: 30px; bottom: 0; width: 760px; height: 150px; border-radius: 8px 8px 0 0;
+    background: linear-gradient(#6a2820,#6a2820) top/100% 18px no-repeat, linear-gradient(#52201a,#52201a) bottom/100% 18px no-repeat, repeating-linear-gradient(#f1e9d6 0 3px,#d6ccb4 3px 4px); }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="name">bookmark-md</div>
+    <h1>Book<em>mark</em></h1>
+    <p>Turn a short JSON file into printable bookmarks people keep.</p>
+  </div>
+  <div class="stand">
+    <img src="../../site/shots/deco-front.jpg" alt="">
+    <img src="../../site/shots/washi-front.jpg" alt="">
+    <img src="../../site/shots/academia-front.jpg" alt="">
+    <img src="../../site/shots/kids-front.jpg" alt="">
+  </div>
+  <div class="book"></div>
+</body>
+</html>

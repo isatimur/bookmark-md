@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/bookmark-md/main/schema/bookmark-md.schema.json",
+  "theme": "academia",
+  "sheet": "letter",
+  "lang": "en",
+  "bookmarks": [
+    {
+      "kicker": "Books and tea",
+      "title": "Get lost in a good one",
+      "quote": "A room without books is a room without a window.",
+      "brand": "The Lantern Page",
+      "back": {
+        "heading": "Visit us",
+        "text": "New, used and rare books, and a pot of tea while you choose.",
+        "details": [
+          "12 Cobbler's Row, Example Town",
+          "Tuesday to Sunday, 10:00 to 18:00",
+          "lanternpage.example.com",
+          "Hello: 07700 900 018"
+        ],
+        "footer": "Keep this card. Come back soon."
+      }
+    }
+  ]
+}

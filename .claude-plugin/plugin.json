@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "bookmark-md",
+  "displayName": "Bookmark",
+  "version": "0.1.0",
+  "description": "Turn a short JSON file into printable bookmarks people keep. Tall bookmarks, front and back, four to a sheet with crop marks, in five themes. Install: /plugin marketplace add isatimur/bookmark-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/bookmark-md/",
+  "repository": "https://github.com/isatimur/bookmark-md",
+  "license": "MIT",
+  "keywords": ["bookmark", "print", "pdf", "books", "agent-skill", "claude-code"]
+}

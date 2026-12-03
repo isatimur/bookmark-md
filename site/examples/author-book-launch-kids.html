@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Salt Orchard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&amp;family=Nunito:ital,wght@0,600;0,700;0,800;1,700&amp;display=swap">
+<style>
+@page{size:297mm 210mm;margin:0}
+:root{--page-w:297mm;--page-h:210mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#dcdad4;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.sheets{display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px}
+.sheet{position:relative;flex:none;width:var(--sw);height:var(--sh);background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 40px rgba(0,0,0,.16)}
+.bm{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h)}
+.marks{position:absolute;inset:0;pointer-events:none}
+.sheet-note{position:absolute;left:0;right:0;bottom:3.2mm;text-align:center;font-size:6.4pt;letter-spacing:.04em;color:#8b8d92}
+.face{--bleed:3mm;position:relative;width:100%;height:100%;display:flex;flex-direction:column;overflow-wrap:normal;
+  font-size:calc(var(--k) * var(--scale,1) * 8pt);--hole-room:0mm}
+.face.has-hole{--hole-room:calc(var(--k) * 7mm)}
+.face-bg{position:absolute;inset:calc(var(--bleed) * -1);z-index:0}
+.face-deco{position:absolute;inset:0;z-index:1;pointer-events:none}
+.face-main{position:relative;z-index:2;flex:1 1 auto;min-height:0;min-width:0;overflow:hidden;display:flex;flex-direction:column}
+.face-main::before,.face-main::after{content:"";flex:1 1 0;min-height:0}
+.face-main::after{flex-grow:1.4}
+.face-main>*{max-width:100%}
+.face-main .text,.face-main .quote{overflow-wrap:break-word}
+.face-main ul,.face-main ol{list-style:none}
+.face-main p+p,.face-main p+ul,.face-main ul+p{margin-top:.6em}
+.brand,.foot{position:relative;z-index:2;flex:none;line-height:1.45}
+.hole{position:absolute;z-index:3;left:50%;top:calc(var(--k) * 9mm);width:calc(var(--k) * 4mm);height:calc(var(--k) * 4mm);margin:calc(var(--k) * -2mm) 0 0 calc(var(--k) * -2mm);
+  border:.22mm solid var(--hole-ink,#8a8a8a);border-radius:50%}
+.hole::after{content:"";position:absolute;left:50%;top:50%;width:.5mm;height:.5mm;margin:-.25mm 0 0 -.25mm;border-radius:50%;background:var(--hole-ink,#8a8a8a)}
+.preview{display:flex;flex-direction:column;align-items:center;gap:14px}
+.preview .pair{display:flex;gap:14px}
+.preview .bm{position:relative;left:auto;top:auto;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.1),0 12px 28px rgba(0,0,0,.18)}
+.preview .face{--bleed:0mm}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+.previews{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;padding:40px 16px}
+@media print{
+  html,body{width:var(--page-w);height:var(--page-h);background:#fff}
+  .sheets{display:block;padding:0}
+  .sheet{box-shadow:none;break-inside:avoid}
+  .sheet+.sheet{break-before:page}
+}
+
+.theme-kids{--hole-ink:#1c1f4f;color:#1c1f4f;font-family:"Nunito","Avenir Next","Trebuchet MS","Noto Sans Arabic","Noto Sans Hebrew","Noto Sans JP",sans-serif;font-weight:700;text-align:center;
+  padding:calc(var(--k)*29mm) calc(var(--k)*9mm) calc(var(--k)*2mm)}
+.theme-kids.front .face-bg{background:radial-gradient(circle at 1.2mm 1.2mm,rgba(255,255,255,.55) .55mm,transparent .6mm) 0 0/4.4mm 4.4mm,#ffd23f}
+.theme-kids.back .face-bg{background:radial-gradient(circle at 1.2mm 1.2mm,rgba(255,255,255,.6) .55mm,transparent .6mm) 0 0/4.4mm 4.4mm,#7fd1ff}
+.theme-kids .sun{position:absolute;left:0;top:0;width:100%;height:auto}
+.theme-kids .confetti{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.theme-kids .panel{position:absolute;left:calc(var(--k)*5.4mm);right:calc(var(--k)*5.4mm);top:calc(var(--k)*26mm);bottom:calc(var(--k)*18mm);background:#fff;border:.9mm solid #1c1f4f;border-radius:calc(var(--k)*5mm);box-shadow:calc(var(--k)*1.5mm) calc(var(--k)*1.5mm) 0 #1c1f4f}
+.theme-kids .face-main{padding-bottom:calc(var(--k)*2mm)}
+.theme-kids .books{position:absolute;left:calc(var(--k)*9mm);bottom:calc(var(--k)*20.5mm);width:calc(100% - var(--k)*18mm);height:auto}
+.theme-kids.front .face-main{padding-bottom:calc(var(--k)*24mm)}
+.theme-kids.front .face-main::before{flex-grow:.5}
+
+.theme-kids .kicker{font-family:"Baloo 2","Nunito",sans-serif;font-weight:700;font-size:.95em;letter-spacing:.08em;text-transform:uppercase;color:#ff5d73;margin-bottom:.3em}
+.theme-kids .title{font-family:"Baloo 2","Nunito","Trebuchet MS",sans-serif;font-weight:800;font-size:2.7em;line-height:.95;letter-spacing:-.005em;text-wrap:balance;transform:rotate(-2.5deg);color:#1c1f4f}
+.theme-kids .quote{font-size:1.22em;line-height:1.35;font-weight:700;margin-top:.9em;text-wrap:pretty}
+.theme-kids.no-title .quote{font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:1.6em;line-height:1.12;margin-top:0}
+.theme-kids .author{margin-top:1em;align-self:center;display:inline-block;background:#14c4a8;color:#fff;font-family:"Baloo 2","Nunito",sans-serif;font-weight:700;font-size:.9em;padding:.12em .8em .1em;border:.5mm solid #1c1f4f;border-radius:99px}
+.theme-kids .brand{margin:0 auto calc(var(--k)*4mm);font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:.78em;letter-spacing:.05em;text-transform:uppercase;text-align:center;padding:0 calc(var(--k)*7mm)}
+.theme-kids .heading{font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:1.55em;line-height:1;margin-bottom:.5em;color:#1c1f4f;text-wrap:balance}
+.theme-kids .heading::after{content:"";display:block;height:.5em;margin:.25em auto 0;width:60%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3Q5 0 10 3T20 3T30 3T40 3' fill='none' stroke='%23ff5d73' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.theme-kids .mark-only{font-size:2em}
+.theme-kids .text{font-size:1em;line-height:1.4}
+.theme-kids .text li{position:relative;padding-inline-start:1.3em;text-align:start}
+.theme-kids .text li::before{content:"";position:absolute;inset-inline-start:0;top:.2em;width:1em;height:1em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z' fill='%23ff5d73' stroke='%231c1f4f' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.theme-kids .log{margin-top:.8em;align-self:stretch}
+.theme-kids .log-label{font-family:"Baloo 2","Nunito",sans-serif;font-weight:700;font-size:.82em;color:#ff5d73}
+.theme-kids .log-lines li{position:relative;height:2.5em;border-bottom:.45mm dashed #1c1f4f;text-align:start}
+.theme-kids .log-lines li::before{content:"";position:absolute;inset-inline-start:0;bottom:.35em;width:1.15em;height:1.15em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z' fill='%23ffd23f' stroke='%231c1f4f' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.theme-kids .log-lines li:nth-child(4n+2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z' fill='%23ff5d73' stroke='%231c1f4f' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.theme-kids .log-lines li:nth-child(4n+3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z' fill='%2314c4a8' stroke='%231c1f4f' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.theme-kids .log-lines li:nth-child(4n)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z' fill='%233b6cff' stroke='%231c1f4f' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.theme-kids .details{margin-top:1em;font-size:.86em;line-height:1.35;font-weight:800;align-self:stretch}
+.theme-kids .details li{padding:.3em .6em;background:#fff6c9;border-radius:.9em;border:.35mm solid #1c1f4f}
+.theme-kids .details li+li{margin-top:.4em}
+.theme-kids .foot{margin:0 auto calc(var(--k)*4mm);font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:.84em;text-align:center;padding:0 calc(var(--k)*6mm)}
+
+</style>
+</head>
+<body>
+
+<main class="sheets">
+<section class="sheet" id="sheet-front" aria-label="Fronts" style="--sw:297mm;--sh:210mm;--w:50mm;--h:180mm;--k:1.0000">
+<div class="bm" style="--x:27.5mm;--y:15mm"><div class="face front theme-kids has-hole has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><svg class="confetti" viewBox="0 0 100 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<path transform="translate(11 264) rotate(-12) scale(1.15)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#ff5d73" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/><path transform="translate(88 281) rotate(14) scale(0.9)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#14c4a8" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="90" cy="262" r="3.2" fill="#3b6cff" stroke="#1c1f4f" stroke-width="1"/><circle cx="8" cy="284" r="2.6" fill="#fff" stroke="#1c1f4f" stroke-width="1"/>
+<path d="M20 290q3-5 6 0t6 0t6 0" fill="none" stroke="#1c1f4f" stroke-width="1.6" stroke-linecap="round"/><path d="M62 266q3-5 6 0t6 0" fill="none" stroke="#ff5d73" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="sun" viewBox="0 0 100 40" aria-hidden="true"><path d="M63.60 18.00L69.00 18.00M61.78 24.80L66.45 27.50M56.80 29.78L59.50 34.45M50.00 31.60L50.00 37.00M43.20 29.78L40.50 34.45M38.22 24.80L33.55 27.50M36.40 18.00L31.00 18.00M38.22 11.20L33.55 8.50M43.20 6.22L40.50 1.55M50.00 4.40L50.00 -1.00M56.80 6.22L59.50 1.55M61.78 11.20L66.45 8.50" stroke="#1c1f4f" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M63.60 18.00L69.00 18.00M61.78 24.80L66.45 27.50M56.80 29.78L59.50 34.45M50.00 31.60L50.00 37.00M43.20 29.78L40.50 34.45M38.22 24.80L33.55 27.50M36.40 18.00L31.00 18.00M38.22 11.20L33.55 8.50M43.20 6.22L40.50 1.55M50.00 4.40L50.00 -1.00M56.80 6.22L59.50 1.55M61.78 11.20L66.45 8.50" stroke="#ff8a2b" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+<circle cx="50" cy="18" r="11.2" fill="#ff8a2b" stroke="#1c1f4f" stroke-width="1.5"/><circle cx="50" cy="18" r="7.4" fill="#ffb14a"/></svg><i class="panel"></i><svg class="books" viewBox="0 0 100 46" aria-hidden="true"><g transform="rotate(0 50 38)"><rect x="12" y="33" width="76" height="10" rx="2" fill="#ff5d73" stroke="#1c1f4f" stroke-width="1.5"/><path d="M18 33V43M82 33V43" stroke="#1c1f4f" stroke-width="1.1"/><rect x="23" y="36.6" width="54" height="2.8" rx="1.4" fill="#fff" opacity=".85"/></g><g transform="rotate(-2 50 27)"><rect x="20" y="22" width="60" height="10" rx="2" fill="#14c4a8" stroke="#1c1f4f" stroke-width="1.5"/><path d="M26 22V32M74 22V32" stroke="#1c1f4f" stroke-width="1.1"/><rect x="31" y="25.6" width="38" height="2.8" rx="1.4" fill="#fff" opacity=".85"/></g><g transform="rotate(2.5 51 16)"><rect x="29" y="11" width="44" height="10" rx="2" fill="#3b6cff" stroke="#1c1f4f" stroke-width="1.5"/><path d="M35 11V21M67 11V21" stroke="#1c1f4f" stroke-width="1.1"/><rect x="40" y="14.6" width="22" height="2.8" rx="1.4" fill="#fff" opacity=".85"/></g><path transform="translate(52 5) rotate(8) scale(0.62)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#ffd23f" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/></svg></div>
+<div class="face-main">
+<p class="kicker" dir="auto">A new novel</p>
+<h2 class="title" dir="auto">The Salt Orchard</h2>
+<blockquote class="quote" dir="auto">Some gardens grow only what the sea allows.</blockquote>
+<p class="author" dir="auto">Imogen Vale</p>
+</div>
+<p class="brand" dir="auto">Out in spring</p>
+<span class="hole"></span>
+</div></div>
+<div class="bm" style="--x:91.5mm;--y:15mm"><div class="face front theme-kids has-hole has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><svg class="confetti" viewBox="0 0 100 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<path transform="translate(11 264) rotate(-12) scale(1.15)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#ff5d73" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/><path transform="translate(88 281) rotate(14) scale(0.9)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#14c4a8" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="90" cy="262" r="3.2" fill="#3b6cff" stroke="#1c1f4f" stroke-width="1"/><circle cx="8" cy="284" r="2.6" fill="#fff" stroke="#1c1f4f" stroke-width="1"/>
+<path d="M20 290q3-5 6 0t6 0t6 0" fill="none" stroke="#1c1f4f" stroke-width="1.6" stroke-linecap="round"/><path d="M62 266q3-5 6 0t6 0" fill="none" stroke="#ff5d73" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="sun" viewBox="0 0 100 40" aria-hidden="true"><path d="M63.60 18.00L69.00 18.00M61.78 24.80L66.45 27.50M56.80 29.78L59.50 34.45M50.00 31.60L50.00 37.00M43.20 29.78L40.50 34.45M38.22 24.80L33.55 27.50M36.40 18.00L31.00 18.00M38.22 11.20L33.55 8.50M43.20 6.22L40.50 1.55M50.00 4.40L50.00 -1.00M56.80 6.22L59.50 1.55M61.78 11.20L66.45 8.50" stroke="#1c1f4f" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M63.60 18.00L69.00 18.00M61.78 24.80L66.45 27.50M56.80 29.78L59.50 34.45M50.00 31.60L50.00 37.00M43.20 29.78L40.50 34.45M38.22 24.80L33.55 27.50M36.40 18.00L31.00 18.00M38.22 11.20L33.55 8.50M43.20 6.22L40.50 1.55M50.00 4.40L50.00 -1.00M56.80 6.22L59.50 1.55M61.78 11.20L66.45 8.50" stroke="#ff8a2b" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+<circle cx="50" cy="18" r="11.2" fill="#ff8a2b" stroke="#1c1f4f" stroke-width="1.5"/><circle cx="50" cy="18" r="7.4" fill="#ffb14a"/></svg><i class="panel"></i><svg class="books" viewBox="0 0 100 46" aria-hidden="true"><g transform="rotate(0 50 38)"><rect x="12" y="33" width="76" height="10" rx="2" fill="#ff5d73" stroke="#1c1f4f" stroke-width="1.5"/><path d="M18 33V43M82 33V43" stroke="#1c1f4f" stroke-width="1.1"/><rect x="23" y="36.6" width="54" height="2.8" rx="1.4" fill="#fff" opacity=".85"/></g><g transform="rotate(-2 50 27)"><rect x="20" y="22" width="60" height="10" rx="2" fill="#14c4a8" stroke="#1c1f4f" stroke-width="1.5"/><path d="M26 22V32M74 22V32" stroke="#1c1f4f" stroke-width="1.1"/><rect x="31" y="25.6" width="38" height="2.8" rx="1.4" fill="#fff" opacity=".85"/></g><g transform="rotate(2.5 51 16)"><rect x="29" y="11" width="44" height="10" rx="2" fill="#3b6cff" stroke="#1c1f4f" stroke-width="1.5"/><path d="M35 11V21M67 11V21" stroke="#1c1f4f" stroke-width="1.1"/><rect x="40" y="14.6" width="22" height="2.8" rx="1.4" fill="#fff" opacity=".85"/></g><path transform="translate(52 5) rotate(8) scale(0.62)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#ffd23f" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/></svg></div>
+<div class="face-main">
+<p class="kicker" dir="auto">A new novel</p>
+<h2 class="title" dir="auto">The Salt Orchard</h2>
+<blockquote class="quote" dir="auto">Some gardens grow only what the sea allows.</blockquote>
+<p class="author" dir="auto">Imogen Vale</p>
+</div>
+<p class="brand" dir="auto">Out in spring</p>
+<span class="hole"></span>
+</div></div>
+<div class="bm" style="--x:155.5mm;--y:15mm"><div class="face front theme-kids has-hole has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><svg class="confetti" viewBox="0 0 100 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<path transform="translate(11 264) rotate(-12) scale(1.15)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#ff5d73" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/><path transform="translate(88 281) rotate(14) scale(0.9)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#14c4a8" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="90" cy="262" r="3.2" fill="#3b6cff" stroke="#1c1f4f" stroke-width="1"/><circle cx="8" cy="284" r="2.6" fill="#fff" stroke="#1c1f4f" stroke-width="1"/>
+<path d="M20 290q3-5 6 0t6 0t6 0" fill="none" stroke="#1c1f4f" stroke-width="1.6" stroke-linecap="round"/><path d="M62 266q3-5 6 0t6 0" fill="none" stroke="#ff5d73" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="sun" viewBox="0 0 100 40" aria-hidden="true"><path d="M63.60 18.00L69.00 18.00M61.78 24.80L66.45 27.50M56.80 29.78L59.50 34.45M50.00 31.60L50.00 37.00M43.20 29.78L40.50 34.45M38.22 24.80L33.55 27.50M36.40 18.00L31.00 18.00M38.22 11.20L33.55 8.50M43.20 6.22L40.50 1.55M50.00 4.40L50.00 -1.00M56.80 6.22L59.50 1.55M61.78 11.20L66.45 8.50" stroke="#1c1f4f" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M63.60 18.00L69.00 18.00M61.78 24.80L66.45 27.50M56.80 29.78L59.50 34.45M50.00 31.60L50.00 37.00M43.20 29.78L40.50 34.45M38.22 24.80L33.55 27.50M36.40 18.00L31.00 18.00M38.22 11.20L33.55 8.50M43.20 6.22L40.50 1.55M50.00 4.40L50.00 -1.00M56.80 6.22L59.50 1.55M61.78 11.20L66.45 8.50" stroke="#ff8a2b" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+<circle cx="50" cy="18" r="11.2" fill="#ff8a2b" stroke="#1c1f4f" stroke-width="1.5"/><circle cx="50" cy="18" r="7.4" fill="#ffb14a"/></svg><i class="panel"></i><svg class="books" viewBox="0 0 100 46" aria-hidden="true"><g transform="rotate(0 50 38)"><rect x="12" y="33" width="76" height="10" rx="2" fill="#ff5d73" stroke="#1c1f4f" stroke-width="1.5"/><path d="M18 33V43M82 33V43" stroke="#1c1f4f" stroke-width="1.1"/><rect x="23" y="36.6" width="54" height="2.8" rx="1.4" fill="#fff" opacity=".85"/></g><g transform="rotate(-2 50 27)"><rect x="20" y="22" width="60" height="10" rx="2" fill="#14c4a8" stroke="#1c1f4f" stroke-width="1.5"/><path d="M26 22V32M74 22V32" stroke="#1c1f4f" stroke-width="1.1"/><rect x="31" y="25.6" width="38" height="2.8" rx="1.4" fill="#fff" opacity=".85"/></g><g transform="rotate(2.5 51 16)"><rect x="29" y="11" width="44" height="10" rx="2" fill="#3b6cff" stroke="#1c1f4f" stroke-width="1.5"/><path d="M35 11V21M67 11V21" stroke="#1c1f4f" stroke-width="1.1"/><rect x="40" y="14.6" width="22" height="2.8" rx="1.4" fill="#fff" opacity=".85"/></g><path transform="translate(52 5) rotate(8) scale(0.62)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#ffd23f" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/></svg></div>
+<div class="face-main">
+<p class="kicker" dir="auto">A new novel</p>
+<h2 class="title" dir="auto">The Salt Orchard</h2>
+<blockquote class="quote" dir="auto">Some gardens grow only what the sea allows.</blockquote>
+<p class="author" dir="auto">Imogen Vale</p>
+</div>
+<p class="brand" dir="auto">Out in spring</p>
+<span class="hole"></span>
+</div></div>
+<div class="bm" style="--x:219.5mm;--y:15mm"><div class="face front theme-kids has-hole has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><svg class="confetti" viewBox="0 0 100 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<path transform="translate(11 264) rotate(-12) scale(1.15)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#ff5d73" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/><path transform="translate(88 281) rotate(14) scale(0.9)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#14c4a8" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="90" cy="262" r="3.2" fill="#3b6cff" stroke="#1c1f4f" stroke-width="1"/><circle cx="8" cy="284" r="2.6" fill="#fff" stroke="#1c1f4f" stroke-width="1"/>
+<path d="M20 290q3-5 6 0t6 0t6 0" fill="none" stroke="#1c1f4f" stroke-width="1.6" stroke-linecap="round"/><path d="M62 266q3-5 6 0t6 0" fill="none" stroke="#ff5d73" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="sun" viewBox="0 0 100 40" aria-hidden="true"><path d="M63.60 18.00L69.00 18.00M61.78 24.80L66.45 27.50M56.80 29.78L59.50 34.45M50.00 31.60L50.00 37.00M43.20 29.78L40.50 34.45M38.22 24.80L33.55 27.50M36.40 18.00L31.00 18.00M38.22 11.20L33.55 8.50M43.20 6.22L40.50 1.55M50.00 4.40L50.00 -1.00M56.80 6.22L59.50 1.55M61.78 11.20L66.45 8.50" stroke="#1c1f4f" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M63.60 18.00L69.00 18.00M61.78 24.80L66.45 27.50M56.80 29.78L59.50 34.45M50.00 31.60L50.00 37.00M43.20 29.78L40.50 34.45M38.22 24.80L33.55 27.50M36.40 18.00L31.00 18.00M38.22 11.20L33.55 8.50M43.20 6.22L40.50 1.55M50.00 4.40L50.00 -1.00M56.80 6.22L59.50 1.55M61.78 11.20L66.45 8.50" stroke="#ff8a2b" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+<circle cx="50" cy="18" r="11.2" fill="#ff8a2b" stroke="#1c1f4f" stroke-width="1.5"/><circle cx="50" cy="18" r="7.4" fill="#ffb14a"/></svg><i class="panel"></i><svg class="books" viewBox="0 0 100 46" aria-hidden="true"><g transform="rotate(0 50 38)"><rect x="12" y="33" width="76" height="10" rx="2" fill="#ff5d73" stroke="#1c1f4f" stroke-width="1.5"/><path d="M18 33V43M82 33V43" stroke="#1c1f4f" stroke-width="1.1"/><rect x="23" y="36.6" width="54" height="2.8" rx="1.4" fill="#fff" opacity=".85"/></g><g transform="rotate(-2 50 27)"><rect x="20" y="22" width="60" height="10" rx="2" fill="#14c4a8" stroke="#1c1f4f" stroke-width="1.5"/><path d="M26 22V32M74 22V32" stroke="#1c1f4f" stroke-width="1.1"/><rect x="31" y="25.6" width="38" height="2.8" rx="1.4" fill="#fff" opacity=".85"/></g><g transform="rotate(2.5 51 16)"><rect x="29" y="11" width="44" height="10" rx="2" fill="#3b6cff" stroke="#1c1f4f" stroke-width="1.5"/><path d="M35 11V21M67 11V21" stroke="#1c1f4f" stroke-width="1.1"/><rect x="40" y="14.6" width="22" height="2.8" rx="1.4" fill="#fff" opacity=".85"/></g><path transform="translate(52 5) rotate(8) scale(0.62)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#ffd23f" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/></svg></div>
+<div class="face-main">
+<p class="kicker" dir="auto">A new novel</p>
+<h2 class="title" dir="auto">The Salt Orchard</h2>
+<blockquote class="quote" dir="auto">Some gardens grow only what the sea allows.</blockquote>
+<p class="author" dir="auto">Imogen Vale</p>
+</div>
+<p class="brand" dir="auto">Out in spring</p>
+<span class="hole"></span>
+</div></div>
+<svg class="marks" viewBox="0 0 297 210" width="297mm" height="210mm" aria-hidden="true"><path d="M24 15h-3M27.5 11.5v-3M24 195h-3M27.5 198.5v3M81 15h3M77.5 11.5v-3M81 195h3M77.5 198.5v3M88 15h-3M91.5 11.5v-3M88 195h-3M91.5 198.5v3M145 15h3M141.5 11.5v-3M145 195h3M141.5 198.5v3M152 15h-3M155.5 11.5v-3M152 195h-3M155.5 198.5v3M209 15h3M205.5 11.5v-3M209 195h3M205.5 198.5v3M216 15h-3M219.5 11.5v-3M216 195h-3M219.5 198.5v3M273 15h3M269.5 11.5v-3M273 195h3M269.5 198.5v3" fill="none" stroke="#000" stroke-width=".18"/></svg>
+<p class="sheet-note" dir="ltr">Front · print double-sided, flip on the short edge · cut on the marks</p>
+</section>
+<section class="sheet" id="sheet-back" aria-label="Backs" style="--sw:297mm;--sh:210mm;--w:50mm;--h:180mm;--k:1.0000">
+<div class="bm" style="--x:27.5mm;--y:15mm"><div class="face back theme-kids has-hole has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><svg class="confetti" viewBox="0 0 100 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<path transform="translate(86 24) rotate(12) scale(0.9)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#ffd23f" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/><path transform="translate(12 34) rotate(-10) scale(0.65)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#ff5d73" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/><path transform="translate(14 282) rotate(8) scale(0.8)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#ffd23f" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="88" cy="284" r="3.2" fill="#ff5d73" stroke="#1c1f4f" stroke-width="1"/><path d="M30 292q3-5 6 0t6 0t6 0" fill="none" stroke="#1c1f4f" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="sun" viewBox="0 0 100 40" aria-hidden="true"><path d="M63.60 18.00L69.00 18.00M61.78 24.80L66.45 27.50M56.80 29.78L59.50 34.45M50.00 31.60L50.00 37.00M43.20 29.78L40.50 34.45M38.22 24.80L33.55 27.50M36.40 18.00L31.00 18.00M38.22 11.20L33.55 8.50M43.20 6.22L40.50 1.55M50.00 4.40L50.00 -1.00M56.80 6.22L59.50 1.55M61.78 11.20L66.45 8.50" stroke="#1c1f4f" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M63.60 18.00L69.00 18.00M61.78 24.80L66.45 27.50M56.80 29.78L59.50 34.45M50.00 31.60L50.00 37.00M43.20 29.78L40.50 34.45M38.22 24.80L33.55 27.50M36.40 18.00L31.00 18.00M38.22 11.20L33.55 8.50M43.20 6.22L40.50 1.55M50.00 4.40L50.00 -1.00M56.80 6.22L59.50 1.55M61.78 11.20L66.45 8.50" stroke="#ff8a2b" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+<circle cx="50" cy="18" r="11.2" fill="#ff8a2b" stroke="#1c1f4f" stroke-width="1.5"/><circle cx="50" cy="18" r="7.4" fill="#ffb14a"/></svg><i class="panel"></i></div>
+<div class="face-main">
+<h3 class="heading" dir="auto">Launch evening</h3>
+<div class="text"><p dir="auto">Imogen Vale reads from The Salt Orchard and signs copies. Wine and small plates.</p></div>
+<ul class="details"><li dir="auto">Friday 20 June, 19:00</li><li dir="auto">The Lantern Page, 12 Cobbler&#39;s Row</li><li dir="auto">Free. Please reserve a seat.</li><li dir="auto">launch.saltorchard.example.com</li></ul>
+</div>
+<p class="foot" dir="auto">The Salt Orchard · Imogen Vale</p>
+<span class="hole"></span>
+</div></div>
+<div class="bm" style="--x:91.5mm;--y:15mm"><div class="face back theme-kids has-hole has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><svg class="confetti" viewBox="0 0 100 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<path transform="translate(86 24) rotate(12) scale(0.9)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#ffd23f" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/><path transform="translate(12 34) rotate(-10) scale(0.65)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#ff5d73" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/><path transform="translate(14 282) rotate(8) scale(0.8)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#ffd23f" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="88" cy="284" r="3.2" fill="#ff5d73" stroke="#1c1f4f" stroke-width="1"/><path d="M30 292q3-5 6 0t6 0t6 0" fill="none" stroke="#1c1f4f" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="sun" viewBox="0 0 100 40" aria-hidden="true"><path d="M63.60 18.00L69.00 18.00M61.78 24.80L66.45 27.50M56.80 29.78L59.50 34.45M50.00 31.60L50.00 37.00M43.20 29.78L40.50 34.45M38.22 24.80L33.55 27.50M36.40 18.00L31.00 18.00M38.22 11.20L33.55 8.50M43.20 6.22L40.50 1.55M50.00 4.40L50.00 -1.00M56.80 6.22L59.50 1.55M61.78 11.20L66.45 8.50" stroke="#1c1f4f" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M63.60 18.00L69.00 18.00M61.78 24.80L66.45 27.50M56.80 29.78L59.50 34.45M50.00 31.60L50.00 37.00M43.20 29.78L40.50 34.45M38.22 24.80L33.55 27.50M36.40 18.00L31.00 18.00M38.22 11.20L33.55 8.50M43.20 6.22L40.50 1.55M50.00 4.40L50.00 -1.00M56.80 6.22L59.50 1.55M61.78 11.20L66.45 8.50" stroke="#ff8a2b" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+<circle cx="50" cy="18" r="11.2" fill="#ff8a2b" stroke="#1c1f4f" stroke-width="1.5"/><circle cx="50" cy="18" r="7.4" fill="#ffb14a"/></svg><i class="panel"></i></div>
+<div class="face-main">
+<h3 class="heading" dir="auto">Launch evening</h3>
+<div class="text"><p dir="auto">Imogen Vale reads from The Salt Orchard and signs copies. Wine and small plates.</p></div>
+<ul class="details"><li dir="auto">Friday 20 June, 19:00</li><li dir="auto">The Lantern Page, 12 Cobbler&#39;s Row</li><li dir="auto">Free. Please reserve a seat.</li><li dir="auto">launch.saltorchard.example.com</li></ul>
+</div>
+<p class="foot" dir="auto">The Salt Orchard · Imogen Vale</p>
+<span class="hole"></span>
+</div></div>
+<div class="bm" style="--x:155.5mm;--y:15mm"><div class="face back theme-kids has-hole has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><svg class="confetti" viewBox="0 0 100 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<path transform="translate(86 24) rotate(12) scale(0.9)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#ffd23f" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/><path transform="translate(12 34) rotate(-10) scale(0.65)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#ff5d73" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/><path transform="translate(14 282) rotate(8) scale(0.8)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#ffd23f" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="88" cy="284" r="3.2" fill="#ff5d73" stroke="#1c1f4f" stroke-width="1"/><path d="M30 292q3-5 6 0t6 0t6 0" fill="none" stroke="#1c1f4f" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="sun" viewBox="0 0 100 40" aria-hidden="true"><path d="M63.60 18.00L69.00 18.00M61.78 24.80L66.45 27.50M56.80 29.78L59.50 34.45M50.00 31.60L50.00 37.00M43.20 29.78L40.50 34.45M38.22 24.80L33.55 27.50M36.40 18.00L31.00 18.00M38.22 11.20L33.55 8.50M43.20 6.22L40.50 1.55M50.00 4.40L50.00 -1.00M56.80 6.22L59.50 1.55M61.78 11.20L66.45 8.50" stroke="#1c1f4f" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M63.60 18.00L69.00 18.00M61.78 24.80L66.45 27.50M56.80 29.78L59.50 34.45M50.00 31.60L50.00 37.00M43.20 29.78L40.50 34.45M38.22 24.80L33.55 27.50M36.40 18.00L31.00 18.00M38.22 11.20L33.55 8.50M43.20 6.22L40.50 1.55M50.00 4.40L50.00 -1.00M56.80 6.22L59.50 1.55M61.78 11.20L66.45 8.50" stroke="#ff8a2b" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+<circle cx="50" cy="18" r="11.2" fill="#ff8a2b" stroke="#1c1f4f" stroke-width="1.5"/><circle cx="50" cy="18" r="7.4" fill="#ffb14a"/></svg><i class="panel"></i></div>
+<div class="face-main">
+<h3 class="heading" dir="auto">Launch evening</h3>
+<div class="text"><p dir="auto">Imogen Vale reads from The Salt Orchard and signs copies. Wine and small plates.</p></div>
+<ul class="details"><li dir="auto">Friday 20 June, 19:00</li><li dir="auto">The Lantern Page, 12 Cobbler&#39;s Row</li><li dir="auto">Free. Please reserve a seat.</li><li dir="auto">launch.saltorchard.example.com</li></ul>
+</div>
+<p class="foot" dir="auto">The Salt Orchard · Imogen Vale</p>
+<span class="hole"></span>
+</div></div>
+<div class="bm" style="--x:219.5mm;--y:15mm"><div class="face back theme-kids has-hole has-title has-quote" dir="ltr" lang="en">
+<div class="face-bg"></div>
+<div class="face-deco"><svg class="confetti" viewBox="0 0 100 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<path transform="translate(86 24) rotate(12) scale(0.9)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#ffd23f" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/><path transform="translate(12 34) rotate(-10) scale(0.65)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#ff5d73" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/><path transform="translate(14 282) rotate(8) scale(0.8)" d="M0-10L2.9-3.4 10-3.1 4.5 1.6 6.2 8.5 0 4.8-6.2 8.5-4.5 1.6-10-3.1-2.9-3.4Z" fill="#ffd23f" stroke="#1c1f4f" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="88" cy="284" r="3.2" fill="#ff5d73" stroke="#1c1f4f" stroke-width="1"/><path d="M30 292q3-5 6 0t6 0t6 0" fill="none" stroke="#1c1f4f" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="sun" viewBox="0 0 100 40" aria-hidden="true"><path d="M63.60 18.00L69.00 18.00M61.78 24.80L66.45 27.50M56.80 29.78L59.50 34.45M50.00 31.60L50.00 37.00M43.20 29.78L40.50 34.45M38.22 24.80L33.55 27.50M36.40 18.00L31.00 18.00M38.22 11.20L33.55 8.50M43.20 6.22L40.50 1.55M50.00 4.40L50.00 -1.00M56.80 6.22L59.50 1.55M61.78 11.20L66.45 8.50" stroke="#1c1f4f" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M63.60 18.00L69.00 18.00M61.78 24.80L66.45 27.50M56.80 29.78L59.50 34.45M50.00 31.60L50.00 37.00M43.20 29.78L40.50 34.45M38.22 24.80L33.55 27.50M36.40 18.00L31.00 18.00M38.22 11.20L33.55 8.50M43.20 6.22L40.50 1.55M50.00 4.40L50.00 -1.00M56.80 6.22L59.50 1.55M61.78 11.20L66.45 8.50" stroke="#ff8a2b" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+<circle cx="50" cy="18" r="11.2" fill="#ff8a2b" stroke="#1c1f4f" stroke-width="1.5"/><circle cx="50" cy="18" r="7.4" fill="#ffb14a"/></svg><i class="panel"></i></div>
+<div class="face-main">
+<h3 class="heading" dir="auto">Launch evening</h3>
+<div class="text"><p dir="auto">Imogen Vale reads from The Salt Orchard and signs copies. Wine and small plates.</p></div>
+<ul class="details"><li dir="auto">Friday 20 June, 19:00</li><li dir="auto">The Lantern Page, 12 Cobbler&#39;s Row</li><li dir="auto">Free. Please reserve a seat.</li><li dir="auto">launch.saltorchard.example.com</li></ul>
+</div>
+<p class="foot" dir="auto">The Salt Orchard · Imogen Vale</p>
+<span class="hole"></span>
+</div></div>
+<svg class="marks" viewBox="0 0 297 210" width="297mm" height="210mm" aria-hidden="true"><path d="M24 15h-3M27.5 11.5v-3M24 195h-3M27.5 198.5v3M81 15h3M77.5 11.5v-3M81 195h3M77.5 198.5v3M88 15h-3M91.5 11.5v-3M88 195h-3M91.5 198.5v3M145 15h3M141.5 11.5v-3M145 195h3M141.5 198.5v3M152 15h-3M155.5 11.5v-3M152 195h-3M155.5 198.5v3M209 15h3M205.5 11.5v-3M209 195h3M205.5 198.5v3M216 15h-3M219.5 11.5v-3M216 195h-3M219.5 198.5v3M273 15h3M269.5 11.5v-3M273 195h3M269.5 198.5v3" fill="none" stroke="#000" stroke-width=".18"/></svg>
+<p class="sheet-note" dir="ltr">Back · print double-sided, flip on the short edge · cut on the marks</p>
+</section>
+</main>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.face').forEach(function(f){var m=f.querySelector('.face-main');var s=1;function over(){return m&&(m.scrollHeight>m.clientHeight+1||m.scrollWidth>m.clientWidth+1)}f.style.setProperty('--scale','1');while(over()&&s>0.56){s=Math.round((s-0.03)*100)/100;f.style.setProperty('--scale',String(s));}f.setAttribute('data-scale',String(s));if(over())bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

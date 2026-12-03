@@ -1,0 +1,50 @@
+{
+  "name": "bookmark-md",
+  "version": "0.1.0",
+  "description": "Turn a short JSON file into printable bookmarks people keep. Agent skill and zero-dependency Node CLI.",
+  "type": "module",
+  "bin": {
+    "bookmark-md": "cli/bookmark-md.mjs"
+  },
+  "files": [
+    "cli",
+    "schema",
+    "skills",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check-repo.mjs",
+    "print-check": "node scripts/print-check.mjs",
+    "site": "node scripts/build-site.mjs",
+    "og": "node scripts/og/render-og.mjs",
+    "shots": "node scripts/shoot-site.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "bookmark",
+    "print",
+    "html",
+    "pdf",
+    "books",
+    "agent-skill",
+    "claude-code",
+    "claude-skill",
+    "skills",
+    "cli"
+  ],
+  "author": "Timur Isachenko (https://github.com/isatimur)",
+  "homepage": "https://isatimur.github.io/bookmark-md/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isatimur/bookmark-md.git"
+  },
+  "bugs": {
+    "url": "https://github.com/isatimur/bookmark-md/issues"
+  },
+  "license": "MIT"
+}

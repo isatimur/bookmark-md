@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Bookmark",
+      "description": "Turn a short JSON file into printable bookmarks people keep.",
+      "skills": ["bookmark-md"]
+    }
+  ]
+}

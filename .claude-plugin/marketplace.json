@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "bookmark-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Turn a short JSON file into printable bookmarks people keep. Install via /plugin marketplace add isatimur/bookmark-md or npx skills add isatimur/bookmark-md.",
+  "plugins": [
+    {
+      "name": "bookmark-md",
+      "source": "./",
+      "description": "bookmark-md skill: JSON → validate → theme previews → a double-sided print sheet of tall bookmarks.",
+      "homepage": "https://isatimur.github.io/bookmark-md/",
+      "license": "MIT",
+      "keywords": ["bookmark", "print", "pdf", "books", "agent-skill"]
+    }
+  ]
+}

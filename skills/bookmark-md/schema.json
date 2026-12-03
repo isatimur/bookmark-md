@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/isatimur/bookmark-md/main/schema/bookmark-md.schema.json",
+  "title": "Bookmark sheet",
+  "description": "One to four bookmarks, rendered as a double-sided print sheet with crop marks.",
+  "type": "object",
+  "required": ["bookmarks"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "theme": { "enum": ["deco", "exlibris", "washi", "kids", "academia"], "default": "deco" },
+    "sheet": { "enum": ["letter", "a4"], "default": "letter", "description": "Landscape sheet. Four bookmarks fit across it." },
+    "size": { "enum": ["2x6", "50x180"], "description": "2 x 6 in or 50 x 180 mm. Default 2x6 on letter, 50x180 on a4." },
+    "flip": { "enum": ["short", "long"], "default": "short", "description": "The edge the sheet turns on when printed double-sided." },
+    "tassel": { "type": "boolean", "default": false, "description": "Mark a tassel hole near the top of every bookmark." },
+    "lang": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "default": "en",
+      "description": "BCP 47 language tag. Arabic, Hebrew, Persian and Urdu set the bookmarks right to left."
+    },
+    "bookmarks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "description": "1 or 2 bookmarks repeat to fill the sheet, 4 fill it once, 3 leave the last slot empty.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "One bookmark needs a title, a quote, or both.",
+        "properties": {
+          "kicker": { "type": "string", "maxLength": 40, "description": "A small label above the title." },
+          "title": { "type": "string", "maxLength": 80, "description": "The headline: a book, an event or a name." },
+          "quote": { "type": "string", "maxLength": 400, "description": "A quote or a short poem. Line breaks stay." },
+          "author": { "type": "string", "maxLength": 60, "description": "Who wrote the quote." },
+          "brand": { "type": "string", "maxLength": 60, "description": "The shop, library or press, at the foot of the front." },
+          "back": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "heading": { "type": "string", "maxLength": 60 },
+              "text": { "type": "string", "maxLength": 400, "description": "A blank line starts a paragraph. Lines that start with \"- \" form a list." },
+              "log": { "type": "integer", "minimum": 0, "maximum": 12, "description": "How many blank reading log lines to print." },
+              "logLabel": { "type": "string", "maxLength": 40, "description": "A short label above the log lines." },
+              "details": {
+                "type": "array",
+                "maxItems": 6,
+                "items": { "type": "string", "minLength": 1, "maxLength": 60 },
+                "description": "Short lines: address, hours, web address, event details."
+              },
+              "footer": { "type": "string", "maxLength": 80 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/bookmark-md/main/schema/bookmark-md.schema.json",
+  "theme": "washi",
+  "sheet": "letter",
+  "lang": "en",
+  "bookmarks": [
+    {
+      "kicker": "Spring",
+      "title": "First light",
+      "quote": "The kettle sings.\nA window learns the sun.\nNo one is awake.",
+      "author": "Hana Mizuki",
+      "brand": "Quiet Verse Press",
+      "back": { "heading": "Quiet Verse", "text": "Four short poems for slow mornings. Collect the set.", "details": ["Poem 1 of 4"], "footer": "quietverse.example.com" }
+    },
+    {
+      "kicker": "Summer",
+      "title": "Long grass",
+      "quote": "Bare feet, wet ink,\na page of green held down\nby one small stone.",
+      "author": "Hana Mizuki",
+      "brand": "Quiet Verse Press",
+      "back": { "heading": "Quiet Verse", "text": "Four short poems for slow mornings. Collect the set.", "details": ["Poem 2 of 4"], "footer": "quietverse.example.com" }
+    },
+    {
+      "kicker": "Autumn",
+      "title": "Late train",
+      "quote": "Rain writes on the glass.\nI read it slowly, once,\nand let it go.",
+      "author": "Hana Mizuki",
+      "brand": "Quiet Verse Press",
+      "back": { "heading": "Quiet Verse", "text": "Four short poems for slow mornings. Collect the set.", "details": ["Poem 3 of 4"], "footer": "quietverse.example.com" }
+    },
+    {
+      "kicker": "Winter",
+      "title": "Lamp",
+      "quote": "One lamp, one chair,\nsnow keeping the street's secret.\nTurn the page.",
+      "author": "Hana Mizuki",
+      "brand": "Quiet Verse Press",
+      "back": { "heading": "Quiet Verse", "text": "Four short poems for slow mornings. Collect the set.", "details": ["Poem 4 of 4"], "footer": "quietverse.example.com" }
+    }
+  ]
+}

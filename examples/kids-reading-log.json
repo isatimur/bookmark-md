@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/bookmark-md/main/schema/bookmark-md.schema.json",
+  "theme": "kids",
+  "sheet": "a4",
+  "lang": "en",
+  "bookmarks": [
+    {
+      "kicker": "Story Hour Club",
+      "title": "My reading log",
+      "quote": "Every book is a new adventure!",
+      "author": "Mr Pickle's Library",
+      "brand": "Read · Colour · Share",
+      "back": {
+        "heading": "Books I have read",
+        "log": 7,
+        "logLabel": "Write the title. Colour a star!",
+        "details": ["Show your log at Story Hour"],
+        "footer": "Keep reading, little explorer"
+      }
+    }
+  ]
+}

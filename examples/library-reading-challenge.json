@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/bookmark-md/main/schema/bookmark-md.schema.json",
+  "theme": "deco",
+  "sheet": "letter",
+  "tassel": true,
+  "lang": "en",
+  "bookmarks": [
+    {
+      "kicker": "Harbourside Library",
+      "title": "Summer Reading Challenge",
+      "quote": "Read what you love. Write it down. Come back and tell us.",
+      "brand": "Harbourside Library · Example Town",
+      "back": {
+        "heading": "My summer reads",
+        "log": 8,
+        "logLabel": "Title and the day I finished",
+        "details": [
+          "Show this card at the desk for a stamp",
+          "Open Monday to Saturday, 9:00 to 17:30",
+          "harbourside-library.example.com"
+        ],
+        "footer": "Ask us for a book you will love"
+      }
+    }
+  ]
+}
