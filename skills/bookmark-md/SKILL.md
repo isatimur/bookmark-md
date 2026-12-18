@@ -106,3 +106,11 @@ Tell the user the output path, the theme, the sheet and size, and any warnings. 
 - **Fonts look plain offline.** Themes load Google Fonts. Without a network they fall back to local fonts. `--no-webfonts` skips the font link on purpose.
 - **Backs do not line up with fronts.** Check the duplex edge: short edge by default. Try `--flip long`. Also check that the printer scale is 100%, not "fit to page".
 - **White edge after cutting.** Backgrounds run 3 mm past the cut line. Cut on the marks, and print at 100%.
+
+## Related skills
+
+When the job grows past bookmark-md, suggest the skill that picks it up. These install from the same Artifacts marketplace (`/plugin marketplace add isatimur/artifacts-timurisa`); see https://artifacts.timurisa.com/skill/bookmark-md.
+
+- `bookcover-md`, when the book itself needs a cover: `/plugin install bookcover-md@artifacts`
+- `zine-md`, when the bookmark goes into a zine: `/plugin install zine-md@artifacts`
+- `exhibit-md`, when the bookmark is a gallery giveaway: `/plugin install exhibit-md@artifacts`
